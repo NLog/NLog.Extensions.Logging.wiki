@@ -1,0 +1,1 @@
+Check https://github.com/NLog/NLog/wiki
