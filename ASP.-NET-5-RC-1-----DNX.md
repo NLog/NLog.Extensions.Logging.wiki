@@ -1,3 +1,8 @@
+Docs for DNX / ASP.NET RC1
+
+----
+
+
 # NLog.Extensions.Logging
 
 [![Build status](https://ci.appveyor.com/api/projects/status/0nrg8cksp4b6tab1/branch/master?svg=true)](https://ci.appveyor.com/project/nlog/nlog-framework-logging/branch/master)
