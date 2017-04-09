@@ -1,4 +1,5 @@
 - [Getting Started with ASP.NET Core (project json)](https://github.com/NLog/NLog.Web/wiki/Getting-started-with-ASP.NET-Core-(project.json))
+- [Multiple blogs to get started with ASP.NET Core and NLog](https://github.com/damienbod/AspNetCoreNlog)
 
 
 For docs, check the [wiki of NLog](https://github.com/NLog/NLog/wiki) and the [readme](https://github.com/NLog/NLog.Extensions.Logging/blob/master/README.md).
