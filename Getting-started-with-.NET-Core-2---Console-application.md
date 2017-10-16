@@ -13,7 +13,10 @@ How to use for .NET Core with csproj (VS2017 only) - demonstrated with a Console
 
 ### 0. Create a new .NET Core console project
 
-In Visual Studio 2017, using .NET 4.6.1+ or
+In Visual Studio 2017, using .NET 4.6.1+ or .NET Core 2
+
+![image](https://user-images.githubusercontent.com/5808377/31635087-ec3b7e3e-b2c5-11e7-96a7-82003c687ec1.png)
+
 
 ### 1. Add dependency in csproj manually or using NuGet
 
