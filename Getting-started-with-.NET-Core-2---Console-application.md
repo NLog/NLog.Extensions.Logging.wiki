@@ -24,9 +24,20 @@ In Visual Studio 2017, using .NET 4.6.1+ or .NET Core 2
 Install:
 
 - The package [NLog.Web.AspNetCoreNLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging)
+- The package [Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection) - or use another DI library.
 - Update the NLog package if possible
 
   - NLog 4.5+ (currently beta)
+
+e.g.
+
+```xml
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="1.1.0" />
+    <PackageReference Include="NLog" Version="4.5.0-beta07" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="1.0.0-rtm-beta7" />
+  </ItemGroup>
+```
 
 ### 2. Create a nlog.config file. 
 Create nlog.config (lowercase all) file in the root of your project.
