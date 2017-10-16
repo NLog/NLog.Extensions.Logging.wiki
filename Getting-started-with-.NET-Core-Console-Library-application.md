@@ -65,7 +65,7 @@ If you like to include other targets or layout renderers, check the  [Platform s
 
 ### 3. Update your program
 
-1. Create your runner class
+#### 3.1 Create your runner class
 
 ```c#
  public class Runner
@@ -87,7 +87,7 @@ If you like to include other targets or layout renderers, check the  [Platform s
 ```
 
 
-2. Setup the Dependency injector (DI) container
+#### 3.2 Setup the Dependency injector (DI) container
 ```c#
  private static IServiceProvider BuildDi()
  {
@@ -112,7 +112,9 @@ If you like to include other targets or layout renderers, check the  [Platform s
 ```
 
 
-3. Update your `main()`
+#### 3.3 Update your `main()`
+
+First create the DI container, then get your `Runner` and start running!
 
 ```c#
 static void Main(string[] args)
