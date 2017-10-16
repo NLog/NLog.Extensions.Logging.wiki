@@ -143,3 +143,14 @@ static void Main(string[] args)
 }
 
 ```
+
+### 4 Example output
+
+On screen:
+![image](https://user-images.githubusercontent.com/5808377/31635450-0d8aab7c-b2c7-11e7-979b-d321346af540.png)
+
+In file:
+
+```
+2017/10/16 23:08:46.479|DEBUG|Doing hard work! Action1 |ConsoleExample.Runner|Action=Action1, EventId_Id=20, EventId_Name=, EventId=20
+```
