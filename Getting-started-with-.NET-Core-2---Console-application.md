@@ -5,6 +5,12 @@
 
 ---
 
+ ℹ️  Missing the trace en debug logs? Set `ILoggingBuilder.SetMinimumLevel()`
+
+---
+
+
+
 ℹ️ See also [example in GitHub](https://github.com/NLog/NLog.Extensions.Logging/tree/master/examples/NetCore2/ConsoleExample)
 
 --- 
