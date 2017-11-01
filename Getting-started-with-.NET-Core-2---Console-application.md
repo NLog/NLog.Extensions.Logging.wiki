@@ -112,6 +112,7 @@ If you like to include other targets or layout renderers, check the  [Platform s
 
      services.AddSingleton<ILoggerFactory, LoggerFactory>();
      services.AddSingleton(typeof(ILogger<>), typeof(Logger<>));
+     services.AddLogging((builder) => builder.SetMinimumLevel(LogLevel.Trace));
      
      var serviceProvider = services.BuildServiceProvider();
 
