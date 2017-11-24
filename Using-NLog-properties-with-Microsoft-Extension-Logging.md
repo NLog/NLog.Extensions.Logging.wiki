@@ -22,7 +22,9 @@ using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", req
 These async properties can then be extract using [${mdlc}](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) renderer
 
 ## Log&lt;TState&gt;
-NLog.Extensions.Logging ver. 1.0 will attempt to cast the TState-object into `IEnumerable<KeyValuePair<string, object>>` and include them as NLog LogEventInfo.Properties. Microsoft Extension Logging allows one to log any kind of TState-object.
+Microsoft Extension Logging allows one to log any kind of TState-object, when not using the direct Log-method instead of the extension methods.
+
+NLog.Extensions.Logging ver. 1.0 will attempt to cast the TState-object into `IEnumerable<KeyValuePair<string, object>>`, and if successful then include them as NLog LogEventInfo.Properties. 
 
 This can be used to create a custom logevent object that contains both a message and properties.
 
