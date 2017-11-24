@@ -58,7 +58,7 @@ class MyLogEvent : IEnumerable<KeyValuePair<string, object>>
 
 _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
              default(EventId),
-             new MyLogEvent($"Logon from {(int)0}").AddProp("userid", 0),
+             new MyLogEvent($"Logon from {request.UserId}").AddProp("userid", request.UserId),
              (Exception)null,
              MyLogEvent.Formatter );
 ```
