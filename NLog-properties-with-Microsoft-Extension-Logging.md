@@ -21,7 +21,7 @@ using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", req
 
 These async properties can then be extract using [${mdlc}](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) renderer
 
-## Log&lt;TState&gt;
+## Log&lt;TState&gt; Simple
 Microsoft Extension Logging allows one to log any kind of TState-object, when using the direct Log-method instead of the extension methods.
 
 NLog.Extensions.Logging ver. 1.0 will attempt to cast the TState-object into `IEnumerable<KeyValuePair<string, object>>`, and if successful then include them as NLog LogEventInfo.Properties. 
@@ -64,3 +64,87 @@ _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
 ```
 
 These properties can then be extracted using the [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) renderer.
+
+## Log&lt;TState&gt; Advanced
+Combines structured logging message template with additional properties. It wraps the message formatter from Microsoft Extension Logging, and allows injection of extra properties:
+
+```
+            class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
+            {
+                readonly string _format;
+                readonly object[] _parameters;
+                Microsoft.Extensions.Logging.Internal.FormattedLogValues LogValues => _logValues ?? (_logValues = new Microsoft.Extensions.Logging.Internal.FormattedLogValues(_format, _parameters));
+                Microsoft.Extensions.Logging.Internal.FormattedLogValues _logValues;
+                List<KeyValuePair<string, object>> _extraProperties;
+
+                public MyLogEvent2(string format, params object[] values)
+                {
+                    _format = format;
+                    _parameters = values;
+                }
+
+                public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
+                {
+                    if (GetMessageParameterCount() == 0)
+                    {
+                        if (_extraProperties?.Count > 0)
+                            return _extraProperties.GetEnumerator();
+                        else
+                            return Enumerable.Empty<KeyValuePair<string, object>>().GetEnumerator();
+                    }
+                    else
+                    {
+                        if (_extraProperties?.Count > 0)
+                            return _extraProperties.Concat(LogValues).GetEnumerator();
+                        else
+                            return LogValues.GetEnumerator();
+                    }
+                }
+
+                IEnumerator IEnumerable.GetEnumerator()
+                {
+                    return GetEnumerator();
+                }
+
+                private int GetMessageParameterCount()
+                {
+                    if (LogValues.Count > 1 && !string.IsNullOrEmpty(LogValues[0].Key) && !char.IsDigit(LogValues[0].Key[0]))
+                        return LogValues.Count;
+                    else
+                        return 0;
+                }
+
+                public MyLogEvent2 AddProp(string name, object value)
+                {
+                    var properties = _extraProperties ?? (_extraProperties = new List<KeyValuePair<string, object>>());
+                    properties.Add(new KeyValuePair<string, object>(name, value));
+                    return this;
+                }
+
+                public static Func<MyLogEvent2, Exception, string> Formatter { get; } = (l, e) => l.LogValues.ToString();
+
+                public int Count => GetMessageParameterCount() + (_extraProperties?.Count ?? 0);
+
+                public KeyValuePair<string, object> this[int index]
+                {
+                    get
+                    {
+                        int extraCount = _extraProperties?.Count ?? 0;
+                        if (index < extraCount)
+                        {
+                            return _extraProperties[index];
+                        }
+                        else
+                        {
+                            return LogValues[index - extraCount];
+                        }
+                    }
+                }
+            };
+
+_logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
+             default(EventId),
+             new MyLogEvent2("Logon from {userid}", request.UserId).AddProp("ipaddress", request.IpAddress),
+             (Exception)null,
+             MyLogEvent2.Formatter );
+```
