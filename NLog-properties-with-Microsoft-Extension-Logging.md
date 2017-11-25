@@ -149,4 +149,4 @@ _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
              MyLogEvent2.Formatter );
 ```
 
-The properties can then be extracted using the ${event-properties} renderer.
+The properties can then be extracted using the [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) renderer.
