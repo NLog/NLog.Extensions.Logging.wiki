@@ -148,3 +148,5 @@ _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
              (Exception)null,
              MyLogEvent2.Formatter );
 ```
+
+The properties can then be extracted using the ${event-properties} renderer.
