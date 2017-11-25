@@ -73,8 +73,8 @@ class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
 {
     readonly string _format;
     readonly object[] _parameters;
-    Microsoft.Extensions.Logging.Internal.FormattedLogValues LogValues => _logValues ?? 
-       (_logValues = new Microsoft.Extensions.Logging.Internal.FormattedLogValues(_format, _parameters));
+    Microsoft.Extensions.Logging.Internal.FormattedLogValues LogValues => _logValues ??
+        (_logValues = new Microsoft.Extensions.Logging.Internal.FormattedLogValues(_format, _parameters));
     Microsoft.Extensions.Logging.Internal.FormattedLogValues _logValues;
     List<KeyValuePair<string, object>> _extraProperties;
 
@@ -111,9 +111,7 @@ class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
     {
         get
         {
-            if ( LogValues.Count > 1
-             && !string.IsNullOrEmpty(LogValues[0].Key)
-             && !char.IsDigit(LogValues[0].Key[0]))
+            if (LogValues.Count > 1 && !string.IsNullOrEmpty(LogValues[0].Key) && !char.IsDigit(LogValues[0].Key[0]))
                 return LogValues.Count;
             else
                 return 0;
@@ -121,16 +119,6 @@ class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
     }
 
     private int ExtraPropertyCount => _extraProperties?.Count ?? 0;
-
-    public MyLogEvent2 AddProp(string name, object value)
-    {
-        var properties = _extraProperties ??
-            (_extraProperties = new List<KeyValuePair<string, object>>());
-        properties.Add(new KeyValuePair<string, object>(name, value));
-        return this;
-    }
-
-    public static Func<MyLogEvent2, Exception, string> Formatter { get; } = (l, e) => l.LogValues.ToString();
 
     public int Count => MessagePropertyCount + ExtraPropertyCount;
 
@@ -149,6 +137,15 @@ class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
             }
         }
     }
+
+    public MyLogEvent2 AddProp(string name, object value)
+    {
+        var properties = _extraProperties ?? (_extraProperties = new List<KeyValuePair<string, object>>());
+        properties.Add(new KeyValuePair<string, object>(name, value));
+        return this;
+    }
+
+    public static Func<MyLogEvent2, Exception, string> Formatter { get; } = (l, e) => l.LogValues.ToString();
 };
 
 _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
