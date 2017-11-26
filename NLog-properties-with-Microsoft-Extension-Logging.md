@@ -1,4 +1,4 @@
-The official extension methods do not provide any obvious way to provide custom NLog properties.
+The official extension methods in Microsoft Extension Logging does not provide any obvious way to provide custom NLog properties.
 
 ## Message Templates
 NLog 4.5 supports properties captured from structured logging message templates:
