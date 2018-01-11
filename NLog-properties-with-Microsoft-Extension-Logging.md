@@ -5,7 +5,7 @@ But there are still different options available:
 ## Message Templates
 NLog 4.5 supports properties captured from structured logging message templates:
 
-```
+```c#
 _logger.LogDebug("Logon from {userid}", request.UserId);
 ```
 
@@ -14,7 +14,7 @@ These properties can then be extracted using the [${event-properties}](https://g
 ## BeginScope
 NLog.Extensions.Logging ver. 1.0 supports async properties captured from the BeginScope input parameter:
 
-```
+```c#
 using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", request.UserId) }))
 {
    _logger.LogDebug("Logon from {0}", request.UserId);
@@ -30,7 +30,7 @@ NLog.Extensions.Logging ver. 1.0 will attempt to cast the TState-object into `IE
 
 This can be used to create a custom logevent object that contains both a message and properties.
 
-```
+```c#
 class MyLogEvent : IEnumerable<KeyValuePair<string, object>>
 {
     List<KeyValuePair<string, object>> _properties = new List<KeyValuePair<string, object>>();
@@ -70,7 +70,7 @@ These properties can then be extracted using the [${event-properties}](https://g
 ## Log&lt;TState&gt; Advanced
 Combines structured logging message template with additional properties. It wraps the message formatter from Microsoft Extension Logging, and allows injection of extra properties:
 
-```
+```c#
 class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
 {
     readonly string _format;
