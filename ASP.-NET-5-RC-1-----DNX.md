@@ -159,16 +159,14 @@ config:
 
     <target xsi:type="File" name="ownFile" fileName="c:\temp\nlog-own-${shortdate}.log"
               layout="${longdate}|${logger}|${uppercase:${level}}|${message} ${exception}" />
-
-    <target xsi:type="Null" name="blackhole" />
   </targets>
 
   <rules>
     <!--All logs, including from Microsoft-->
     <logger name="*" minlevel="Trace" writeTo="allfile" />
 
-    <!--Skip Microsoft logs and so log only own logs-->
-    <logger name="Microsoft.*" minlevel="Trace" writeTo="blackhole" final="true" />
+    <!--Skip non-critical Microsoft logs and so log only own logs-->
+    <logger name="Microsoft.*" maxLevel="Info" final="true" /> <!-- BlackHole without writeTo -->
     <logger name="*" minlevel="Trace" writeTo="ownFile" />
   </rules>
 </nlog>
