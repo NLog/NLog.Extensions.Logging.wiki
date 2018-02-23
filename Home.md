@@ -9,7 +9,7 @@
 
 For docs, check the [wiki of NLog](https://github.com/NLog/NLog/wiki) and the [readme](https://github.com/NLog/NLog.Extensions.Logging/blob/master/README.md).
 
-Also check the [Platform support table](https://github.com/NLog/NLog/wiki/platform-support), as there is a limited set implemented. Check the column NetStandard 1.3. To read more about NetStandard,  see [the docs from Microsoft](https://docs.microsoft.com/en-us/dotnet/articles/standard/library)
+Also check the [Platform support table](https://github.com/NLog/NLog/wiki/platform-support), as there is a limited set implemented. Check the column `NetStandard`. To read more about NetStandard, see [the docs from Microsoft](https://docs.microsoft.com/en-us/dotnet/articles/standard/library)
 
 ASP.NET Core supported:
 
