@@ -141,6 +141,9 @@ static void Main(string[] args)
 
     Console.WriteLine("Press ANY key to exit");
     Console.ReadLine();
+
+    // Ensure to flush and stop internal timers/threads before application-exit (Avoid segmentation fault on Linux)
+    NLog.LogManager.Shutdown(); 
 }
 
 ```
