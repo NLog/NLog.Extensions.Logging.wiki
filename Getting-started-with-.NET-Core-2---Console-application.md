@@ -27,8 +27,6 @@ Install:
 - The package [Microsoft.Extensions.DependencyInjection](https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection) - or use another DI library.
 - Update the NLog package if possible
 
-  - NLog 4.5+ (currently beta)
-
 e.g.
 
 ```xml
