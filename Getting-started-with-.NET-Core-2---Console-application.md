@@ -118,7 +118,7 @@ If you like to include other targets or layout renderers, check the  [Platform s
 
      //configure NLog
      loggerFactory.AddNLog(new NLogProviderOptions { CaptureMessageTemplates = true, CaptureMessageProperties =true });
-     loggerFactory.ConfigureNLog("nlog.config"); 
+     NLog.LogManager.LoadConfiguration("nlog.config");
 
      return serviceProvider;
  }
