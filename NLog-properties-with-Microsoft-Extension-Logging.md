@@ -3,7 +3,7 @@ The official extension methods in Microsoft Extension Logging does not provide a
 But there are still different options available:
 
 ## Message Templates
-NLog 4.5 supports properties captured from structured logging message templates:
+NLog 4.5 supports properties captured from [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging) message templates:
 
 ```c#
 _logger.LogDebug("Logon from {userid}", request.UserId);
