@@ -101,29 +101,17 @@ If you like to include other targets or layout renderers, check the  [Platform s
 
 #### 3.2 Setup the Dependency injector (DI) container
 ```c#
- private static IServiceProvider BuildDi()
- {
-     var services = new ServiceCollection();
-
-     //Runner is the custom class
-     services.AddTransient<Runner>();
-
-     services.AddSingleton<ILoggerFactory, LoggerFactory>();
-     services.AddSingleton(typeof(ILogger<>), typeof(Logger<>));
-     services.AddLogging((builder) => builder.SetMinimumLevel(LogLevel.Trace));
-     
-     var serviceProvider = services.BuildServiceProvider();
-
-     var loggerFactory = serviceProvider.GetRequiredService<ILoggerFactory>();
-
-     //configure NLog
-     loggerFactory.AddNLog(new NLogProviderOptions { CaptureMessageTemplates = true, CaptureMessageProperties =true });
-     NLog.LogManager.LoadConfiguration("nlog.config");
-
-     return serviceProvider;
- }
+private static ServiceProvider BuildDi()
+{
+    return new ServiceCollection()
+        .AddLogging(builder => {
+            builder.SetMinimumLevel(LogLevel.Trace);
+            builder.AddNLog(new NLogProviderOptions { CaptureMessageTemplates = true, CaptureMessageProperties = true });
+        })
+        .AddTransient<Runner>()
+        .BuildServiceProvider();
+}
 ```
-
 
 #### 3.3 Update your `main()`
 
