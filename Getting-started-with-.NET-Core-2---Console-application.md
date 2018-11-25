@@ -106,7 +106,10 @@ private static ServiceProvider BuildDi()
     return new ServiceCollection()
         .AddLogging(builder => {
             builder.SetMinimumLevel(LogLevel.Trace);
-            builder.AddNLog(new NLogProviderOptions { CaptureMessageTemplates = true, CaptureMessageProperties = true });
+            builder.AddNLog(new NLogProviderOptions {
+                CaptureMessageTemplates = true,
+                CaptureMessageProperties = true
+            });
         })
         .AddTransient<Runner>()
         .BuildServiceProvider();
