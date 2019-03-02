@@ -1,0 +1,25 @@
+# Logging in the cloud
+Standard log files doesn't always work well in the cloud. It can be difficult to access the log files after the function / lambda has completed.
+
+The easy solution is to perform logging to these locations:
+
+- Console - [NLog ConsoleTarget](https://github.com/NLog/NLog/wiki/Console-target)
+- System.Diagnostic.Trace - [NLog TraceTarget](https://github.com/NLog/NLog/wiki/Trace-target) (`rawWrite="true"`)
+- TextWriter / Stream - [NLog TextWriter](https://www.nuget.org/packages/NLog.Targets.TextWriter/)
+- Microsoft Extension Logging ILogger
+
+Then update the configuration for the function / lambda to perform capture of the output and save it to cloud storage. The execution of the function / lambda will then not be bothered with any network issues to the cloud storage.
+
+The [NLog JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) can then be configured to enable [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging).
+
+## Writing to AWS ILambdaContext ILambdaLogger
+```c#
+var lambdaLogger = lambaContext.Logger;
+var loggerTarget = new NLog.Targets.MethodCallTarget("MyTarget", (logEvent,parms) => lambdaLogger.LogLine(parms[0]));
+loggerTarget.Parameters.Add(new NLog.Targets.MethodCallParameter("${message"});
+```
+
+## Writing directly to cloud storage
+It is possible for the lambda / function to write directly to the cloud storage, but it might be more fragile. The cloud usually has high latency so the execution might be affected by timeouts/retries etc.
+
+See the different [NLog Integrations (Cloud)](https://nlog-project.org/config/?tab=targets)
