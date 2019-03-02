@@ -15,7 +15,7 @@ The [NLog JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) can then be 
 ## Writing to AWS ILambdaContext ILambdaLogger
 ```c#
 var lambdaLogger = lambaContext.Logger;
-var loggerTarget = new NLog.Targets.MethodCallTarget("MyTarget", (logEvent,parms) => lambdaLogger.LogLine(parms[0]));
+var loggerTarget = new NLog.Targets.MethodCallTarget("MyTarget", (logEvent,parms) => lambdaLogger.LogLine(parms[0].ToString()));
 loggerTarget.Parameters.Add(new NLog.Targets.MethodCallParameter("${message"});
 ```
 
