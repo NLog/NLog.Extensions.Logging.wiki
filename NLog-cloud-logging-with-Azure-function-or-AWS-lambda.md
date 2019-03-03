@@ -27,6 +27,6 @@ nlogLogger.Info("Hello World");
 See ExtensionILoggerTarget: https://github.com/NLog/NLog.Extensions.Logging/pull/260 
 
 ## Writing directly to cloud storage
-It is possible for the lambda / function to write directly to the cloud storage, but it might be more fragile. The cloud usually has high latency so the execution might be affected by timeouts/retries etc.
+It is possible for the lambda / function to write directly to the cloud storage, but it might be more fragile. The cloud usually has high latency so the execution might be affected by timeouts/retries etc. Make sure to use the matching region of the cloud storage. Very important to flush before exit.
 
 See the different [NLog Integrations (Cloud)](https://nlog-project.org/config/?tab=targets)
