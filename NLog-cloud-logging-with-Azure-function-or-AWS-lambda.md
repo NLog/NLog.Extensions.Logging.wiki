@@ -16,7 +16,7 @@ The [NLog JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) can then be 
 var lambdaLogger = lambaContext.Logger;
 var loggerTarget = new NLog.Targets.MethodCallTarget("MyTarget", (logEvent,parms) => lambdaLogger.LogLine(parms[0].ToString()));
 loggerTarget.Parameters.Add(new NLog.Targets.MethodCallParameter("${message"});
-var nlogConfig = new NLog.Config.LoggingConfiguration(nlogFactory);
+var nlogConfig = new NLog.Config.LoggingConfiguration();
 nlogConfig.AddRuleForAllLevels(loggerTarget);
 NLog.LogManager.Configuration = nlogConfig;
 var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
@@ -25,6 +25,16 @@ nlogLogger.Info("Hello World");
 
 ## Writing to Microsoft Extension ILogger in Azure
 See ExtensionILoggerTarget: https://github.com/NLog/NLog.Extensions.Logging/pull/260 
+
+```c#
+var loggerTarget = new NLog.Extensions.Logging.ExtensionILoggerTarget(azureILogger);
+var nlogConfig = new NLog.Config.LoggingConfiguration();
+nlogConfig.AddRuleForAllLevels(loggerTarget);
+NLog.LogManager.Configuration = nlogConfig;
+var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
+nlogLogger.Info("Hello World");
+```
+
 
 ## Writing directly to cloud storage
 It is possible for the lambda / function to write directly to the cloud storage, but it might be more fragile. The cloud usually has high latency so the execution might be affected by timeouts/retries etc. Make sure to use the matching region of the cloud storage. Very important to flush before exit.
