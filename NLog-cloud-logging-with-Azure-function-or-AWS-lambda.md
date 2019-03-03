@@ -5,7 +5,7 @@ The easy solution is to perform logging to these locations:
 
 - Console - [NLog ConsoleTarget](https://github.com/NLog/NLog/wiki/Console-target)
 - System.Diagnostic.Trace - [NLog TraceTarget](https://github.com/NLog/NLog/wiki/Trace-target) (`rawWrite="true"`)
-- TextWriter / Stream - [NLog TextWriter](https://www.nuget.org/packages/NLog.Targets.TextWriter/)
+- TextWriter / Stream - [NLog TextWriterTarget](https://www.nuget.org/packages/NLog.Targets.TextWriter/)
 
 Then update the configuration for the function / lambda to perform capture of the output and save it to cloud storage. The execution of the function / lambda will then not be bothered with any network issues to the cloud storage.
 
