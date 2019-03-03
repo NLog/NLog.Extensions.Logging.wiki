@@ -16,10 +16,10 @@ The [NLog JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) can then be 
 var lambdaLogger = lambaContext.Logger;
 var loggerTarget = new NLog.Targets.MethodCallTarget("MyTarget", (logEvent,parms) => lambdaLogger.LogLine(parms[0].ToString()));
 loggerTarget.Parameters.Add(new NLog.Targets.MethodCallParameter("${message"});
-var nlogFactory = new NLog.LogFactory();
 var nlogConfig = new NLog.Config.LoggingConfiguration(nlogFactory);
 nlogConfig.AddRuleForAllLevels(loggerTarget);
-var nlogLogger = nlogFactory.GetCurrentClassLogger();
+NLog.LogManager.Configuration = nlogConfig;
+var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
 nlogLogger.Info("Hello World");
 ```
 
