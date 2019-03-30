@@ -27,7 +27,7 @@ nlogLogger.Info("Hello World");
 See ExtensionILoggerTarget: https://github.com/NLog/NLog.Extensions.Logging/pull/260 
 
 ```c#
-var loggerTarget = new NLog.Extensions.Logging.ExtensionILoggerTarget(azureILogger);
+var loggerTarget = new NLog.Extensions.Logging.MicrosoftILoggerTarget(azureILogger);
 var nlogConfig = new NLog.Config.LoggingConfiguration();
 nlogConfig.AddRuleForAllLevels(loggerTarget);
 NLog.LogManager.Configuration = nlogConfig;
