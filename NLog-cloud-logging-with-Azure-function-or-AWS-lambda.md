@@ -24,7 +24,7 @@ nlogLogger.Info("Hello World");
 ```
 
 ## Writing to Microsoft Extension ILogger in Azure
-See ExtensionILoggerTarget: https://github.com/NLog/NLog.Extensions.Logging/pull/260 
+[MicrosoftILoggerTarget](https://github.com/NLog/NLog/wiki/MicrosoftILogger-Target) can help:
 
 ```c#
 var loggerTarget = new NLog.Extensions.Logging.MicrosoftILoggerTarget(azureILogger);
