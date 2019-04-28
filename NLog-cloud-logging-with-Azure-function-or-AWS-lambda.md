@@ -14,7 +14,7 @@ The [NLog JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) can then be 
 ## Writing to ILambdaContext ILambdaLogger in AWS
 ```c#
 var lambdaLogger = lambaContext.Logger;
-var targetLayout = new NLog.Layouts.Layout("${message");  // Can also be JsonLayout
+var targetLayout = new NLog.Layouts.Layout("${message}${exception:format=tostring}");  // Can also be JsonLayout
 var loggerTarget = new NLog.Targets.MethodCallTarget("MyTarget", (logEvent,parms) => lambdaLogger.LogLine(parms[0].ToString()));
 loggerTarget.Parameters.Add(new NLog.Targets.MethodCallParameter(targetLayout);
 var nlogConfig = new NLog.Config.LoggingConfiguration();
@@ -29,7 +29,7 @@ nlogLogger.Info("Hello World");
 
 ```c#
 var loggerTarget = new NLog.Extensions.Logging.MicrosoftILoggerTarget(azureILogger);
-loggerTarget.Layout = new NLog.Layouts.Layout("${message");  // Can also be JsonLayout
+loggerTarget.Layout = new NLog.Layouts.Layout("${message}${exception:format=tostring}");  // Can also be JsonLayout
 var nlogConfig = new NLog.Config.LoggingConfiguration();
 nlogConfig.AddRuleForAllLevels(loggerTarget);
 NLog.LogManager.Configuration = nlogConfig;
