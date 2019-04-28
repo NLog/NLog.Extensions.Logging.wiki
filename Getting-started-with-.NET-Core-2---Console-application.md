@@ -20,7 +20,6 @@ In Visual Studio 2017, using .NET 4.6.1+ or .NET Core 2
 
 ### 1. Add dependency in csproj manually or using NuGet
 
-
 Install:
 
 - The package [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging)
@@ -38,7 +37,7 @@ e.g.
 ```
 
 ### 2. Create a nlog.config file. 
-Create nlog.config (lowercase all) file in the root of your project.
+Create nlog.config (lowercase all) file in the root of your application project (File Properties: Copy Always)
 
 We use this example:
 
@@ -51,7 +50,6 @@ We use this example:
       internalLogFile="c:\temp\console-example-internal.log"
       internalLogLevel="Info" >
 
-
   <!-- the targets to write to -->
   <targets>
     <!-- write logs to file -->
@@ -59,21 +57,18 @@ We use this example:
             layout="${date}|${level:uppercase=true}|${message} ${exception}|${logger}|${all-event-properties}" />
     <target xsi:type="Console" name="target2"
             layout="${date}|${level:uppercase=true}|${message} ${exception}|${logger}|${all-event-properties}" />
-
-
   </targets>
 
   <!-- rules to map from logger name to target -->
   <rules>
     <logger name="*" minlevel="Trace" writeTo="target1,target2" />
-
   </rules>
 </nlog>
 ```
 
-More details of the config file are [here](https://github.com/NLog/NLog/wiki/Configuration-file).
+It is recommended to read the [NLog Tutorial](https://github.com/NLog/NLog/wiki/Tutorial). For more detailed information about config file can be found [here](https://github.com/NLog/NLog/wiki/Configuration-file).
 
-If you like to include other targets or layout renderers, check the  [Platform support](https://github.com/NLog/NLog/wiki/platform-support) table, as there is a limited set implemented. Check the column `NetStandard`. To read more about  NetStandard, see [the docs from Microsoft](https://docs.microsoft.com/en-us/dotnet/articles/standard/library)
+If you like to include other targets or layout renderers, check the [Platform support](https://github.com/NLog/NLog/wiki/platform-support).
 
 ### 3. Update your program
 
@@ -93,25 +88,23 @@ If you like to include other targets or layout renderers, check the  [Platform s
      {
          _logger.LogDebug(20, "Doing hard work! {Action}", name);
      }
-
-
  }
 ```
 
-
 #### 3.2 Setup the Dependency injector (DI) container
 ```c#
-private static ServiceProvider BuildDi()
+private static IServiceProvider BuildDi(IConfiguration config)
 {
-    return new ServiceCollection()
-        .AddLogging(builder => {
-            builder.SetMinimumLevel(LogLevel.Trace);
-            builder.AddNLog(new NLogProviderOptions {
-                IncludeScopes = true
-            });
-        })
-        .AddTransient<Runner>()
-        .BuildServiceProvider();
+   return new ServiceCollection()
+      .AddTransient<Runner>() // Runner is the custom class
+      .AddLogging(loggingBuilder =>
+      {
+            // configure Logging with NLog
+            loggingBuilder.ClearProviders();
+            loggingBuilder.SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Trace);
+            loggingBuilder.AddNLog(config);
+      })
+      .BuildServiceProvider();
 }
 ```
 
@@ -122,23 +115,41 @@ First create the DI container, then get your `Runner` and start running!
 ```c#
 static void Main(string[] args)
 {
-    var servicesProvider = BuildDi();
-    var runner = servicesProvider.GetRequiredService<Runner>();
+   var logger = LogManager.GetCurrentClassLogger();
+   try
+   {
+      var config = new ConfigurationBuilder()
+         .SetBasePath(System.IO.Directory.GetCurrentDirectory())
+         .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+         .Build();
 
-    runner.DoAction("Action1");
+      var servicesProvider = BuildDi(config);
+      using (servicesProvider as IDisposable)
+      {
+         var runner = servicesProvider.GetRequiredService<Runner>();
+         runner.DoAction("Action1");
 
-    Console.WriteLine("Press ANY key to exit");
-    Console.ReadLine();
-
-    // Ensure to flush and stop internal timers/threads before application-exit (Avoid segmentation fault on Linux)
-    NLog.LogManager.Shutdown(); 
+         Console.WriteLine("Press ANY key to exit");
+         Console.ReadKey();
+      }
+   }
+   catch (Exception ex)
+   {
+      // NLog: catch any exception and log it.
+      logger.Error(ex, "Stopped program because of exception");
+      throw;
+   }
+   finally
+   {
+      // Ensure to flush and stop internal timers/threads before application-exit (Avoid segmentation fault on Linux)
+      LogManager.Shutdown();
+   }
 }
-
 ```
 
 ### 4 Example output
-
 On screen:
+
 ![image](https://user-images.githubusercontent.com/5808377/31635450-0d8aab7c-b2c7-11e7-979b-d321346af540.png)
 
 In file:
