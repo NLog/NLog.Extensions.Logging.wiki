@@ -22,7 +22,7 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
         "autoReload": true,
         "throwConfigExceptions": true,
         "internalLogLevel": "info",
-        "internalLogFile": "c:/temp/internal-nlog-AspNetCore2.txt",
+        "internalLogFile": "c:/temp/internal-nlog.txt",
         "extensions": {
             "NLog.Extensions.Logging": {
                 "assembly": "NLog.Extensions.Logging"
