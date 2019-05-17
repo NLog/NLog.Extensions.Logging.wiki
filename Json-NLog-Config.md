@@ -1,5 +1,7 @@
 ## Loading from appsettings.json
 
+> Introduced with NLog.Extensions.Logging ver. 1.5.0
+
 ```c#
 var config = new ConfigurationBuilder()
    .SetBasePath(System.IO.Directory.GetCurrentDirectory())
