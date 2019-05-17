@@ -28,6 +28,9 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
                 "assembly": "NLog.Extensions.Logging"
             }
         },
+        "variables": {
+            "var_logdir": "c:/temp"
+        },
         "default-wrapper": {
             "type": "AsyncWrapper",
             "overflowAction": "Block"
@@ -35,7 +38,7 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
         "targets": {
             "all-file": {
                 "type": "File",
-                "fileName": "c:/temp/nlog-all-${shortdate}.log",
+                "fileName": "${var_logdir}/nlog-all-${shortdate}.log",
                 "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}"
             },
             "own-console": {
