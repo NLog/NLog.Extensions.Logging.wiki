@@ -46,7 +46,7 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
             "own-console": {
                 "type": "Console",
                 "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}|${callsite}"
-            },
+            }
         },
         "rules": [
             {
