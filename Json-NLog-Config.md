@@ -11,11 +11,44 @@ var config = new ConfigurationBuilder()
 LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"));
 ```
 
-## Json NLog Config Example
+## Simple Json NLog Config Example
+```json
+{
+    "NLog": {
+        "throwConfigExceptions": true,
+        "targets": {
+            "logfile": {
+                "type": "File",
+                "fileName": "c:/temp/nlog-${shortdate}.log"
+            },
+            "logconsole": {
+                "type": "Console",
+            }
+        },
+        "rules": [
+            {
+                "logger": "*",
+                "minLevel": "Info",
+                "writeTo": "logconsole"
+            },
+            {
+                "logger": "*",
+                "minLevel": "Debug",
+                "writeTo": "logfile"
+            }
+        ]
+    }
+}
+```
+
+## Extended Json NLog Config Example
 
 ```json
 {
     "Logging": {
+        "LogLevel": {
+            "Default": "Debug"
+        },
         "NLog": {
             "IncludeScopes": true,
         }
