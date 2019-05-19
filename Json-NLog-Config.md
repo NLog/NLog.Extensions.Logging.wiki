@@ -89,7 +89,7 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
             },
             {
                 "logger": "Microsoft.*",
-                "minLevel": "Info",
+                "maxLevel": "Info",
                 "final": true
             },
             {
