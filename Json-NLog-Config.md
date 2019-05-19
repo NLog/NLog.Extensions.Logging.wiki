@@ -94,7 +94,7 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
             },
             {
                 "logger": "*",
-                "minLevel": "Trace",
+                "minLevel": "Debug",
                 "writeTo": "own-console",
                 "filters": {
                     "whenRepeated": {
