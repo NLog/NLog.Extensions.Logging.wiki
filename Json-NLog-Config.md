@@ -77,8 +77,13 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
                 "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}"
             },
             "own-console": {
-                "type": "Console",
-                "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}|${callsite}"
+                "type": "LimitingWrapper",
+                "interval": "00:00:01",
+                "messageLimit": 100,
+                "target": {
+                    "type": "Console",
+                    "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}|${callsite}"
+                }
             }
         },
         "rules": [
