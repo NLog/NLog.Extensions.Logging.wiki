@@ -113,3 +113,54 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
 }
 ```
 
+## Environment specific configuration
+ASP.NET Core uses the environment variable `ASPNETCORE_ENVIRONMENT` to configures app behavior based on the runtime environment. It also allows one to override appsettings for an environment:
+
+- appsettings.json - Default settings
+- appsettings.Production.json - Production specific settings.
+- appsettings.Development.json - Development specific settings.
+
+This an also be used for the NLog-config, so one can have special NLog targets for a certain environment.
+
+### SplitGroup Target Wrapper
+The  [SplitGroup](https://github.com/NLog/NLog/wiki/SplitGroup-target)-target-wrapper can be used to introduce extra NLog-target output without changing logging-rules.
+
+### Logging Rule Override
+Example of how one can override logging-rule `"0"` and introduce an additional logging-rule.
+
+Note one can also use more readable names instead of `"0"`. Ex. call them `"00_ErrorLog"`, `"01_DebugFile"`. It is important to keep the prefix because the order of NLog Logging Rules is important (Ex. final-rules).
+
+> appsettings.json
+
+```json
+        "rules": {
+            "0": {
+                "logger": "*",
+                "minLevel": "Error",
+                "writeTo": "errorFile,errorEmail"
+            },
+            "1": {
+                "logger": "*",
+                "minLevel": "Debug",
+                "writeTo": "debugFile"
+            }
+        }
+```
+
+> appsettings.development.json
+
+```json
+        "rules": {
+            "0": {
+                "logger": "*",
+                "minLevel": "Error",
+                "writeTo": "errorFile"
+            },
+            "2": {
+                "logger": "*",
+                "minLevel": "Debug",
+                "writeTo": "debugConsole"
+            }
+        }
+
+```
