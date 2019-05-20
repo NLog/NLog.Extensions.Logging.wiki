@@ -128,7 +128,7 @@ The  [SplitGroup](https://github.com/NLog/NLog/wiki/SplitGroup-target)-target-wr
 ### Logging Rule Override
 Example of how one can override logging-rule `"0"` and introduce an additional logging-rule.
 
-Note one can also use more readable names instead of `"0"`. Ex. call them `"00_ErrorLog"`, `"01_DebugFile"`. It is important to keep the prefix because the order of NLog Logging Rules is important (Ex. final-rules).
+Note one can also use more readable names instead of `"0"`. Ex. call them `"00_ErrorLog"`, `"01_DebugFile"`. It is important to keep the numeric-prefix because the order of NLog Logging Rules is important (Ex. final-rules).
 
 > appsettings.json
 
