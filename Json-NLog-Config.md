@@ -74,7 +74,16 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
             "all-file": {
                 "type": "File",
                 "fileName": "${var_logdir}/nlog-all-${shortdate}.log",
-                "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}"
+                "layout": {
+                    "type": "JsonLayout",
+                    "Attributes": [
+                        { "name": "timestamp", "layout": "${date:format=o}" },
+                        { "name": "level", "layout": "${level}" },
+                        { "name": "logger", "layout": "${logger}" },
+                        { "name": "message", "layout": "${message:raw=true}" },
+                        { "name": "properties", "encode": false, "layout": { "type": "JsonLayout", "includeallproperties": "true" } }
+                    ]
+                }
             },
             "own-console": {
                 "type": "LimitingWrapper",
