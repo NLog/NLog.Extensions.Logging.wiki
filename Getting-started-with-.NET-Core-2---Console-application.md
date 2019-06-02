@@ -157,3 +157,8 @@ In file:
 ```
 2017/10/16 23:08:46.479|DEBUG|Doing hard work! Action1 |ConsoleExample.Runner|Action=Action1, EventId_Id=20, EventId_Name=, EventId=20
 ```
+
+
+## Configure NLog Targets for output
+
+Next step, see [Configure NLog](https://github.com/NLog/NLog/wiki/Configure-NLog)
