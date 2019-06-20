@@ -57,7 +57,7 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
         "autoReload": true,
         "throwConfigExceptions": true,
         "internalLogLevel": "info",
-        "internalLogFile": "c:/temp/internal-nlog.txt",
+        "internalLogFile": "${basedir}/internal-nlog.txt",
         "extensions": {
             "NLog.Extensions.Logging": {
                 "assembly": "NLog.Extensions.Logging"
