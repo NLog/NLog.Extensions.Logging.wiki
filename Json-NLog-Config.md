@@ -22,7 +22,7 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
                 "fileName": "c:/temp/nlog-${shortdate}.log"
             },
             "logconsole": {
-                "type": "Console",
+                "type": "Console"
             }
         },
         "rules": [
@@ -50,7 +50,7 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
             "Default": "Debug"
         },
         "NLog": {
-            "IncludeScopes": true,
+            "IncludeScopes": true
         }
     },
     "NLog": {
