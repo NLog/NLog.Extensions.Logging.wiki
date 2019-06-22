@@ -161,4 +161,4 @@ In file:
 
 ## Configure NLog Targets for output
 
-Next step, see [Configure NLog](https://github.com/NLog/NLog/wiki/Configure-NLog)
+Next step, see [Configure NLog with nlog.config](https://github.com/NLog/NLog/wiki/Configuration-file)
