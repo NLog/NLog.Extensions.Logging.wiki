@@ -1,3 +1,5 @@
+![NLog](https://nlog-project.org/images/NLog.png)
+
 ## Getting started
 
 - [Getting started with ASP.NET Core 2](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-2)
