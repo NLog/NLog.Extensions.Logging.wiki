@@ -1,6 +1,8 @@
 ----
 ⚠️ ASP.NET Core users should use [the ASP.NET Core 2 tutorial](https://github.com/NLog/NLog.Web/wiki/Getting-started-with-ASP.NET-Core-2)
 
+----
+
 ## Description
 Explains how to setup NLog as logging provider for .NET Core and Microsoft Extension Logging (MEL).
 
