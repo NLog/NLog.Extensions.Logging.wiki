@@ -37,6 +37,7 @@ var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
 nlogLogger.Info("Hello World");
 ```
 
+This will redirect the output of NLog into the Azure ILogger, so it will be stored where the Azure Function is configure to store its logging.
 
 ## Writing directly to cloud storage
 It is possible for the lambda / function to write directly to the cloud storage, but it might be more fragile. The cloud usually has high latency so the execution might be affected by timeouts/retries etc. Make sure to use the matching region of the cloud storage. Very important to flush before exit.
