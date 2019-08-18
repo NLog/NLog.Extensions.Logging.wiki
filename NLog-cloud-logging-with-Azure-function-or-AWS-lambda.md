@@ -41,7 +41,12 @@ namespace MyNamespace
 
         public override void Configure(IFunctionsHostBuilder builder)
         {
-            builder.Services.AddLogging((loggingBuilder) => { loggingBuilder.AddNLog(); });
+            builder.Services.AddLogging((loggingBuilder) =>
+            {
+               // loggingBuilder.ClearProviders(); // Remove other logging providers
+               // loggingBuilder.SetMinimumLevel(LogLevel.Trace); // Disable MEL-filter
+               loggingBuilder.AddNLog();
+            });
         }
     }
 }
