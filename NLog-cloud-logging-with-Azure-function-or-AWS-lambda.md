@@ -24,7 +24,41 @@ var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
 nlogLogger.Info("Hello World");
 ```
 
-## Writing to Microsoft Extension ILogger in Azure
+## Configure NLog as logging provider in Azure
+Register NLog using `FunctionsStartup` in `Startup.cs`:
+
+```c#
+[assembly: FunctionsStartup(typeof(MyNamespace.Startup))]
+
+namespace MyNamespace
+{
+    public class Startup : FunctionsStartup
+    {
+        public override void Configure(IFunctionsHostBuilder builder)
+        {
+            builder.Services.AddLogging((loggingBuilder) => { loggingBuilder.AddNLog(); });
+        }
+    }
+}
+```
+Setup filtering for Microsoft Extension Logging (MEL) in `host.json`:
+
+```json
+{
+  "version": "2.0",
+  "logging": {
+    "logLevel": {
+      "MyNamespace": "Information"
+    }
+  }
+}
+```
+
+See also [Use dependency injection in .NET Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-dependency-injection)
+
+## Redirect NLog to Microsoft Extension ILogger in Azure
+If you have a library that depends on NLog-Logging, and not interested in using NLog as Logging Provider. Then you can setup NLog to forward output to a standard Microsoft `ILogger` using `MicrosoftILoggerTarget`.
+
 [MicrosoftILoggerTarget](https://github.com/NLog/NLog/wiki/MicrosoftILogger-Target) can help:
 
 ```c#
