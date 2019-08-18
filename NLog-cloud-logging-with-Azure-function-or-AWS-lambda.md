@@ -34,6 +34,11 @@ namespace MyNamespace
 {
     public class Startup : FunctionsStartup
     {
+        public Startup()
+        {
+            // TODO Load NLog.config or setup NLog targets using API
+        }
+
         public override void Configure(IFunctionsHostBuilder builder)
         {
             builder.Services.AddLogging((loggingBuilder) => { loggingBuilder.AddNLog(); });
