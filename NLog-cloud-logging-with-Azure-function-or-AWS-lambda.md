@@ -43,8 +43,7 @@ namespace MyNamespace
         {
             builder.Services.AddLogging((loggingBuilder) =>
             {
-               // loggingBuilder.ClearProviders(); // Remove other logging providers
-               // loggingBuilder.SetMinimumLevel(LogLevel.Trace); // Disable MEL-filter
+               // loggingBuilder.SetMinimumLevel(LogLevel.Trace); // Update default MEL-filter
                loggingBuilder.AddNLog();
             });
         }
