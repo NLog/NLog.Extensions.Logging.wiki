@@ -65,6 +65,24 @@ Setup filtering for Microsoft Extension Logging (MEL) in `host.json`:
 
 See also [Use dependency injection in .NET Azure Functions](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-dependency-injection)
 
+## Initialize NLog in Azure Functions v2
+There is an optimization in Azure Functions v2 so it will allow reuse of static variables. This means first thread will initialize, and all new threads will reuse.
+
+When using NLog directly (Without `[FunctionsStartup]` as shown above), then it is recommended to make use of static NLog.Logger like this:
+
+```c#
+namespace MyServiceBusFunctions
+{
+   static readonly NLog.Logger Log = LogManager.GetLogger("MyFunction");
+
+   [FunctionName( "MyFunction" )]
+   public static void Run( [ServiceBusTrigger( "TestTopicName", "TestSubscriptionName", Connection = "TestSubscriptionConnectionString" )] string messageContents, ExecutionContext context, int deliveryCount, DateTime enqueuedTimeUtc, string messageId )
+   {
+       Log.Info("Hello World");
+   }
+}
+```
+
 ## Redirect NLog to Microsoft Extension ILogger in Azure
 If you have a library that depends on NLog-Logging, and not interested in using NLog as Logging Provider. Then you can setup NLog to forward output to a standard Microsoft `ILogger` using `MicrosoftILoggerTarget`.
 
