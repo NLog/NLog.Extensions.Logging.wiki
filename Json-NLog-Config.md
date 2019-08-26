@@ -129,7 +129,9 @@ ASP.NET Core uses the environment variable `ASPNETCORE_ENVIRONMENT` to configure
 - appsettings.Production.json - Production specific settings.
 - appsettings.Development.json - Development specific settings.
 
-This can also be used for the NLog-config, so one can have special NLog targets for a certain environment.
+This can also be used for the NLog-config, so one can have special NLog targets for a certain environment
+
+It is also possible to adjust environment variables using `launchsettings.json`. Ex: `"environmentVariables": {            "NLOG_RULES_0_MINLEVEL": "Info" }`
 
 ### SplitGroup Target Wrapper
 The  [SplitGroup](https://github.com/NLog/NLog/wiki/SplitGroup-target)-target-wrapper can be used to introduce extra NLog-target output without changing logging-rules.
