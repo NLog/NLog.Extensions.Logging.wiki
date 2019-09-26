@@ -71,19 +71,24 @@ These properties can then be extracted using the [${event-properties}](https://g
 Combines structured logging message template with additional properties. It wraps the message formatter from Microsoft Extension Logging, and allows injection of extra properties:
 
 ```c#
-class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
+public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<KeyValuePair<string, object>>
 {
     readonly string _format;
     readonly object[] _parameters;
-    Microsoft.Extensions.Logging.Internal.FormattedLogValues LogValues => _logValues ??
-        (_logValues = new Microsoft.Extensions.Logging.Internal.FormattedLogValues(_format, _parameters));
-    Microsoft.Extensions.Logging.Internal.FormattedLogValues _logValues;
+    IReadOnlyList<KeyValuePair<string, object>> _logValues;
     List<KeyValuePair<string, object>> _extraProperties;
 
     public MyLogEvent2(string format, params object[] values)
     {
         _format = format;
         _parameters = values;
+    }
+
+    public MyLogEvent2 AddProp(string name, object value)
+    {
+        var properties = _extraProperties ?? (_extraProperties = new List<KeyValuePair<string, object>>());
+        properties.Add(new KeyValuePair<string, object>(name, value));
+        return this;
     }
 
     public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
@@ -93,12 +98,12 @@ class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
             if (ExtraPropertyCount > 0)
                 return _extraProperties.GetEnumerator();
             else
-                return Enumerable.Empty<KeyValuePair<string, object>>().GetEnumerator();
+                return System.Linq.Enumerable.Empty<KeyValuePair<string, object>>().GetEnumerator();
         }
         else
         {
             if (ExtraPropertyCount > 0)
-                return _extraProperties.Concat(LogValues).GetEnumerator();
+                return System.Linq.Enumerable.Concat(_extraProperties, LogValues).GetEnumerator();
             else
                 return LogValues.GetEnumerator();
         }
@@ -108,21 +113,6 @@ class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
     {
         return GetEnumerator();
     }
-
-    private int MessagePropertyCount
-    {
-        get
-        {
-            if (LogValues.Count > 1 && !string.IsNullOrEmpty(LogValues[0].Key) && !char.IsDigit(LogValues[0].Key[0]))
-                return LogValues.Count;
-            else
-                return 0;
-        }
-    }
-
-    private int ExtraPropertyCount => _extraProperties?.Count ?? 0;
-
-    public int Count => MessagePropertyCount + ExtraPropertyCount;
 
     public KeyValuePair<string, object> this[int index]
     {
@@ -140,15 +130,48 @@ class MyLogEvent2 : IReadOnlyList<KeyValuePair<string, object>>
         }
     }
 
-    public MyLogEvent2 AddProp(string name, object value)
+    public int Count => MessagePropertyCount + ExtraPropertyCount;
+
+    private IReadOnlyList<KeyValuePair<string, object>> LogValues
     {
-        var properties = _extraProperties ?? (_extraProperties = new List<KeyValuePair<string, object>>());
-        properties.Add(new KeyValuePair<string, object>(name, value));
-        return this;
+        get
+        {
+            if (_logValues == null)
+                Microsoft.Extensions.Logging.LoggerExtensions.Log(this, Microsoft.Extensions.Logging.LogLevel.None, _format, _parameters);
+            return _logValues;
+        }
+    }
+
+    private int ExtraPropertyCount => _extraProperties?.Count ?? 0;
+
+    private int MessagePropertyCount
+    {
+        get
+        {
+            if (LogValues.Count > 1 && !string.IsNullOrEmpty(LogValues[0].Key) && !char.IsDigit(LogValues[0].Key[0]))
+                return LogValues.Count;
+            else
+                return 0;
+        }
+    }
+
+    void Microsoft.Extensions.Logging.ILogger.Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
+    {
+        _logValues = state as IReadOnlyList<KeyValuePair<string, object>> ?? Array.Empty<KeyValuePair<string, object>>();
+    }
+
+    IDisposable Microsoft.Extensions.Logging.ILogger.BeginScope<TState>(TState state)
+    {
+        throw new NotImplementedException();
+    }
+
+    bool Microsoft.Extensions.Logging.ILogger.IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel)
+    {
+        throw new NotImplementedException();
     }
 
     public static Func<MyLogEvent2, Exception, string> Formatter { get; } = (l, e) => l.LogValues.ToString();
-};
+}
 
 _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
              default(EventId),
