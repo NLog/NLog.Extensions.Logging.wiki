@@ -91,8 +91,6 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
         return this;
     }
 
-    public static Func<MyLogEvent2, Exception, string> Formatter { get; } = (l, e) => l.LogValues.ToString();
-
     public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
     {
         if (MessagePropertyCount == 0)
@@ -157,9 +155,9 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
         }
     }
 
-    IDisposable Microsoft.Extensions.Logging.ILogger.BeginScope<TState>(TState state)
+    void Microsoft.Extensions.Logging.ILogger.Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
     {
-        throw new NotImplementedException();
+        _logValues = state as IReadOnlyList<KeyValuePair<string, object>> ?? Array.Empty<KeyValuePair<string, object>>();
     }
 
     bool Microsoft.Extensions.Logging.ILogger.IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel)
@@ -167,10 +165,12 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
         return true;
     }
 
-    void Microsoft.Extensions.Logging.ILogger.Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
+    IDisposable Microsoft.Extensions.Logging.ILogger.BeginScope<TState>(TState state)
     {
-        _logValues = state as IReadOnlyList<KeyValuePair<string, object>> ?? Array.Empty<KeyValuePair<string, object>>();
+        throw new NotImplementedException();
     }
+
+    public static Func<MyLogEvent2, Exception, string> Formatter { get; } = (l, e) => l.LogValues.ToString();
 }
 
 _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
