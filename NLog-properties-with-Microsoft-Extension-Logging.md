@@ -91,6 +91,8 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
         return this;
     }
 
+    public static Func<MyLogEvent2, Exception, string> Formatter { get; } = (l, e) => l.LogValues.ToString();
+
     public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
     {
         if (MessagePropertyCount == 0)
@@ -137,7 +139,7 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
         get
         {
             if (_logValues == null)
-                Microsoft.Extensions.Logging.LoggerExtensions.Log(this, Microsoft.Extensions.Logging.LogLevel.None, _format, _parameters);
+                Microsoft.Extensions.Logging.LoggerExtensions.LogDebug(this, _format, _parameters);
             return _logValues;
         }
     }
@@ -155,11 +157,6 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
         }
     }
 
-    void Microsoft.Extensions.Logging.ILogger.Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
-    {
-        _logValues = state as IReadOnlyList<KeyValuePair<string, object>> ?? Array.Empty<KeyValuePair<string, object>>();
-    }
-
     IDisposable Microsoft.Extensions.Logging.ILogger.BeginScope<TState>(TState state)
     {
         throw new NotImplementedException();
@@ -167,10 +164,13 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
 
     bool Microsoft.Extensions.Logging.ILogger.IsEnabled(Microsoft.Extensions.Logging.LogLevel logLevel)
     {
-        throw new NotImplementedException();
+        return true;
     }
 
-    public static Func<MyLogEvent2, Exception, string> Formatter { get; } = (l, e) => l.LogValues.ToString();
+    void Microsoft.Extensions.Logging.ILogger.Log<TState>(Microsoft.Extensions.Logging.LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
+    {
+        _logValues = state as IReadOnlyList<KeyValuePair<string, object>> ?? Array.Empty<KeyValuePair<string, object>>();
+    }
 }
 
 _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
