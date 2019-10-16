@@ -111,6 +111,47 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
           "type": "Console",
           "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}|${callsite}"
         }
+      },
+      "database": {
+        "type": "Database",
+        "dbProvider": "System.Data.SqlClient",
+        "connectionString": "Data Source=database server;Initial Catalog=database;Trusted_Connection=False;User Id=AppUser;Password=AppUserPassword;",
+        "keepConnection": "true",
+        "commandText": "insert into dbo.log (Guid, MachineName,Logged,Level,Message,Logger,Callsite,Exception) values (@Guid, @MachineName, @Logged, @Level, @Message, @Logger, @Callsite, @Exception);",
+        "parameters": [
+          {
+            "name": "@Guid",
+            "layout": "${guid}"
+          },
+          {
+            "name": "@MachineName",
+            "layout": "${machinename}"
+          },
+          {
+            "name": "@Logged",
+            "layout": "${date}"
+          },
+          {
+            "name": "@Level",
+            "layout": "${level}"
+          },
+          {
+            "name": "@Message",
+            "layout": "${message}"
+          },
+          {
+            "name": "@Logger",
+            "layout": "${logger}"
+          },
+          {
+            "name": "@Callsite",
+            "layout": "${callsite}"
+          },
+          {
+            "name": "@Exception",
+            "layout": "${exception:tostring}"
+          }
+        ]
       }
     },
     "rules": [
@@ -134,6 +175,11 @@ LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"
             "action": "Ignore"
           }
         }
+      },
+      {
+        "logger": "*",
+        "minLevel": "Trace",
+        "writeTo": "database"
       }
     ]
   }
