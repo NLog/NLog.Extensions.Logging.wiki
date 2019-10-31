@@ -8,7 +8,7 @@ var config = new ConfigurationBuilder()
    .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
    .Build();
 
-LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"));
+NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"));
 ```
 
 ## Simple Json NLog Config Example
