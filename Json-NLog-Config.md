@@ -109,7 +109,7 @@ NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("
         "messageLimit": 100,
         "target": {
           "type": "ColoredConsole",
-          "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}|${callsite}"
+          "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}|${callsite}",
           "rowHighlightingRules": [
           {
             "condition": "level == LogLevel.Error",
