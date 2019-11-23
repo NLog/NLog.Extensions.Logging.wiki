@@ -11,6 +11,23 @@ Then update the configuration for the function / lambda to perform capture of th
 
 The [NLog JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) can then be configured to enable [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging).
 
+## Optimize logging performance
+The cloud hosting environment will try and reuse the same initialized cloud function instance for multiple calls. This allows one to optimize the function by keeping initialization code into the constructor or with static class variables.
+
+Things that can benefit from being shared across multiple calls:
+- Logging Framework
+- Database connection pool
+
+#### Disable auto loading of NLog extension
+NLog can be slow to initialize because it scans for assemblies that might be relevant for loading NLog.config. The startup overhead (5-10 ms) from the scanning is not an issue for normal service-application. But for cloud functions then it is a long time to wait.
+
+One can disable the scanning with this line, before having created the first NLog Logger-object:
+
+```c#
+NLog.Config.ConfigurationItemFactory.Default = new 
+   NLog.Config.ConfigurationItemFactory(typeof(NLog.ILogger).GetTypeInfo().Assembly);
+```
+
 ## Writing to ILambdaContext ILambdaLogger in AWS
 ```c#
 var lambdaLogger = lambaContext.Logger;
