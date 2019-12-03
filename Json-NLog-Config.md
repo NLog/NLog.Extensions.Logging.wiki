@@ -186,6 +186,11 @@ NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("
             "action": "Ignore"
           }
         }
+      },
+      {
+        "logger": "*",
+        "minLevel": "Debug",
+        "writeTo": "database"
       }
     ]
   }
