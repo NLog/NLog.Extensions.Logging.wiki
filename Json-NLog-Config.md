@@ -127,7 +127,7 @@ NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("
         "dbProvider": "System.Data.SqlClient",
         "connectionString": "Data Source=database server;Initial Catalog=database;Trusted_Connection=False;User Id=AppUser;Password=AppUserPassword;",
         "keepConnection": "true",
-        "commandText": "insert into dbo.log (Guid, MachineName,Logged,Level,Message,Logger,Callsite,Exception) values (@Guid, @MachineName, @Logged, @Level, @Message, @Logger, @Callsite, @Exception);",
+        "commandText": "insert into dbo.log (Guid, MachineName,Timestamp,Level,Message,Logger,Callsite,Exception) values (@Guid, @MachineName, @Timestamp, @Level, @Message, @Logger, @Callsite, @Exception);",
         "parameters": [
           {
             "name": "@Guid",
@@ -138,8 +138,9 @@ NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("
             "layout": "${machinename}"
           },
           {
-            "name": "@Logged",
-            "layout": "${date}"
+            "name": "@Timestamp",
+            "layout": "${date:format=o}",
+            "dbType": "DbType.DateTime"
           },
           {
             "name": "@Level",
