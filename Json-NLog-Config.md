@@ -169,7 +169,7 @@ NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("
       {
         "logger": "*",
         "minLevel": "Trace",
-        "writeTo": "all-file"
+        "writeTo": "all-file, database"
       },
       {
         "logger": "Microsoft.*",
@@ -186,11 +186,6 @@ NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("
             "action": "Ignore"
           }
         }
-      },
-      {
-        "logger": "*",
-        "minLevel": "Trace",
-        "writeTo": "database"
       }
     ]
   }
