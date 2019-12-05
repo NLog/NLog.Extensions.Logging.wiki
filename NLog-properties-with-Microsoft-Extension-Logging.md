@@ -23,7 +23,7 @@ using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", req
 
 These async properties can then be extracted using the [${mdlc}](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) renderer
 
-Notice when using BeginScope then `${ndlctiming}` can be used to extract the timespan from scope was started and logevent was made. This can be used for showing current duration of the active request.
+Notice with `BeginScope` then `${ndlctiming}` can be used to extract the timespan from scope was started and logevent was made. This can be used for showing current duration of the active request.
 
 ## Log&lt;TState&gt; Simple
 Microsoft Extension Logging can log any kind of TState-object, when using the direct Log-method instead of the extension methods.
