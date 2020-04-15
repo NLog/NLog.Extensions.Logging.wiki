@@ -1,5 +1,5 @@
 # NLog Console vs AddConsole
-The Microsoft AddConsole is asynchronous by default, but the [console is still very slow](https://weblog.west-wind.com/posts/2018/Dec/31/Dont-let-ASPNET-Core-Default-Console-Logging-Slow-your-App-down). The asynchronous NLog Console Target is much faster and can produce the same output (The magic keyword is `<targets async="true">`):
+The Microsoft AddConsole is asynchronous by default, but the [console is still very slow](https://weblog.west-wind.com/posts/2018/Dec/31/Dont-let-ASPNET-Core-Default-Console-Logging-Slow-your-App-down) (Takes 10 secs to write 50.000 msgs). The asynchronous NLog Console Target is much faster and can produce the same output (The magic keyword is `<targets async="true">`):
 
 ```xml
 <nlog  throwConfigExceptions="true" xmlns="http://www.nlog-project.org/schemas/NLog.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
