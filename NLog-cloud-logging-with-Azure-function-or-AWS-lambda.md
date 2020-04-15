@@ -11,31 +11,7 @@ Then update the configuration for the function / lambda to perform capture of th
 
 The [NLog JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) can then be configured to enable [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging).
 
-## NLog Console vs AddConsole
-The AddConsole is asynchronous by default, but still it is very slow. The asynchronous NLog Console Target is much faster and can produce the same output (The magic keyword is `<targets async="true">`):
-
-```xml
-<nlog>
-  <variable name="MicrosoftLevel" value="${level:lowercase=true:truncate=4:when=level==LogLevel.Info or level==LogLevel.Warn}${when:when=level==LogLevel.Error:inner=fail}${when:when=level==LogLevel.Fatal:inner=crit}${when:when=level==LogLevel.Debug:inner=dbug}" />
-  <targets async="true">    
-    <target name="console" xsi:type="Console" writeBuffer="true">
-      <layout>${MicrosoftLevel}: ${logger}[${event-properties:EventId_Id:whenEmpty=0}]${newline}      ${message}${onexception:inner=${newline}${exception:format=tostring}}</layout>
-    </target>
-    <target name="colorconsole" xsi:type="ColoredConsole" useDefaultRowHighlightingRules="false">
-      <layout>${MicrosoftLevel}: ${logger}[${event-properties:EventId_Id:whenEmpty=0}]${newline}      ${message}${onexception:inner=${newline}${exception:format=tostring}}</layout>
-      <highlight-word foregroundColor="DarkGreen" regex="^info"></highlight-word>
-      <highlight-word foregroundColor="Yellow" regex="^warn"></highlight-word>
-      <highlight-word foregroundColor="Black" backgroundColor="Red" regex="^fail"></highlight-word>
-      <highlight-word foregroundColor="White" backgroundColor="Red" regex="^crit"></highlight-word>
-    </target>
-  </targets>
-  <rules>
-    <logger name="*" minlevel="Debug" writeTo="colorconsole" />
-  </rules>
-</nlog>
-```
-
-Notice that the NLog ColoredConsole will produce an overhead because coloring is done based on RegEx.
+See also: [NLog Console vs. AddConsole](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-Console-and-AddConsole)
 
 ## Optimize logging performance
 The cloud hosting environment will try and reuse the same initialized cloud function instance for multiple calls. This allows one to optimize the function by keeping initialization code into the constructor or with static class variables.
