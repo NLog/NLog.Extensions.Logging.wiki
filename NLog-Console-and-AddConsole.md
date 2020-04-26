@@ -26,4 +26,6 @@ The Microsoft AddConsole is asynchronous by default, but the [console is still v
 
 Notice that the NLog [ColoredConsole-Target](https://github.com/NLog/NLog/wiki/ColoredConsole-target) is slower than the simple NLog [Console-Target](https://github.com/NLog/NLog/wiki/Console-target), because there is a huge overhead in changing colors (Still faster than `AddConsole` when using NLog ver. 4.7.1, but only if using `<targets async="true">`)
 
+Notice that NLog [Console-Target](https://github.com/NLog/NLog/wiki/Console-target) has the option `WriteBuffer`, that will double its output performance when combined with `<targets async="true">`.
+
 See also [Hosting Lifetime Startup Messages in Console](https://github.com/NLog/NLog.Web/wiki/Hosting-Lifetime-Startup-Messages)
