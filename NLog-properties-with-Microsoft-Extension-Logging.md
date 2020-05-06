@@ -169,7 +169,7 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
 
     IDisposable Microsoft.Extensions.Logging.ILogger.BeginScope<TState>(TState state)
     {
-        throw new NotImplementedException();
+        throw new NotSupportedException();
     }
 
     public static Func<MyLogEvent2, Exception, string> Formatter { get; } = (l, e) => l.LogValues.ToString();
