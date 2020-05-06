@@ -134,6 +134,8 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
 
     public int Count => MessagePropertyCount + ExtraPropertyCount;
 
+    public override string ToString() => LogValues.ToString();
+
     private IReadOnlyList<KeyValuePair<string, object>> LogValues
     {
         get
