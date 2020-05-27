@@ -1,3 +1,7 @@
+## JSON Schema
+
+JSON Schema could be found here: https://nlog-project.org/schemas/appsettings.schema.json
+
 ## Loading from appsettings.json
 
 > Introduced with NLog.Extensions.Logging ver. 1.5.0
