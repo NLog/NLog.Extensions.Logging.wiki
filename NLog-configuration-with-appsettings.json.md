@@ -1,7 +1,7 @@
 NLog's Configuration have always been highly configurable through XML. It is now also possible
 to configure NLog to parse the configuration from other sources.
 
-ℹ️ This will only work with an ASP.NET Core or .NET Core application, and with usage of NLog.Extension.Logging
+ℹ️ This will only work for ASP.NET Core and .NET Core applications, and it required the usage of NLog.Extension.Logging
 
 NLog.Extension.Logging is now able to load NLog's Configuration from Microsoft Extension ConfigurationSection.
 
