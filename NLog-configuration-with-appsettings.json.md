@@ -1,6 +1,7 @@
-## JSON Schema
+NLog LoggingConfiguration have always been highly configurable through XML. It is now also possible
+to configure NLog to parse the configuration from other sources.
 
-JSON Schema could be found here: https://nlog-project.org/schemas/appsettings.schema.json
+NLog.Extension.Logging is now able to load NLog LoggingConfiguration from Microsoft Extension ConfigurationSection.
 
 ## Loading from appsettings.json
 
@@ -44,6 +45,10 @@ NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("
   }
 }
 ```
+
+## JSON Schema
+
+JSON Schema could be found here: https://nlog-project.org/schemas/appsettings.schema.json
 
 ## Extended Json NLog Config Example
 
