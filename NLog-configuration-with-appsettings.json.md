@@ -50,7 +50,9 @@ NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("
 
 ## JSON Schema
 
-JSON Schema could be found here: https://nlog-project.org/schemas/appsettings.schema.json
+JSON Schema could be found here: https://nlog-project.org/schemas/appsettings.schema.json.
+
+Please note it has no auto-completion for the target properties
 
 ## Extended Json NLog Config Example
 
