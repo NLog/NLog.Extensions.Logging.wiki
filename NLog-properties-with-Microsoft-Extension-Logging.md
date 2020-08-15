@@ -51,7 +51,7 @@ class MyLogEvent : IEnumerable<KeyValuePair<string, object>>
 
     IEnumerator IEnumerable.GetEnumerator() { return GetEnumerator(); }
 
-    public MyLogEvent AddProp(string name, object value)
+    public MyLogEvent WithProperty(string name, object value)
     {
         _properties.Add(new KeyValuePair<string, object>(name, value));
         return this;
@@ -62,7 +62,7 @@ class MyLogEvent : IEnumerable<KeyValuePair<string, object>>
 
 _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
              default(EventId),
-             new MyLogEvent($"Logon from {request.UserId}").AddProp("userid", request.UserId),
+             new MyLogEvent($"Logon from {request.UserId}").WithProperty("userid", request.UserId),
              (Exception)null,
              MyLogEvent.Formatter );
 ```
@@ -86,7 +86,7 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
         _parameters = values;
     }
 
-    public MyLogEvent2 AddProp(string name, object value)
+    public MyLogEvent2 WithProperty(string name, object value)
     {
         var properties = _extraProperties ?? (_extraProperties = new List<KeyValuePair<string, object>>());
         properties.Add(new KeyValuePair<string, object>(name, value));
@@ -179,7 +179,7 @@ public class MyLogEvent2 : Microsoft.Extensions.Logging.ILogger, IReadOnlyList<K
 
 _logger.Log( Microsoft.Extensions.Logging.LogLevel.Debug,
              default(EventId),
-             new MyLogEvent2("Logon from {userid}", request.UserId).AddProp("ipaddress", request.IpAddress),
+             new MyLogEvent2("Logon from {userid}", request.UserId).WithProperty("ipaddress", request.IpAddress),
              (Exception)null,
              MyLogEvent2.Formatter );
 ```
