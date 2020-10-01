@@ -44,7 +44,7 @@ nlogLogger.Info("Hello World");
 ```
 
 ## Configure NLog as logging provider in Azure
-Register NLog using `FunctionsStartup` in `Startup.cs`:
+Register NLog using `FunctionsStartup` in `Startup.cs`, and ensure correct NLog shutdown:
 
 ```c#
 [assembly: FunctionsStartup(typeof(MyNamespace.Startup))]
@@ -55,15 +55,20 @@ namespace MyNamespace
     {
         public Startup()
         {
-            // TODO Load NLog.config or setup NLog targets using API
+            var logger = LogManager.Setup()
+               .SetupExtensions(e => e.AutoLoadAssemblies(false))
+               .LoadConfigurationFromFile("nlog.config", optional: false)
+               .LoadConfiguration(builder => builder.LogFactory.AutoShutdown = false)
+               .GetCurrentClassLogger();
         }
 
         public override void Configure(IFunctionsHostBuilder builder)
         {
+            // ... other setup code
             builder.Services.AddLogging((loggingBuilder) =>
             {
                // loggingBuilder.SetMinimumLevel(LogLevel.Trace); // Update default MEL-filter
-               loggingBuilder.AddNLog();
+                loggingBuilder.AddNLog(new NLogProviderOptions() { ShutdownOnDispose = true });
             });
         }
     }
