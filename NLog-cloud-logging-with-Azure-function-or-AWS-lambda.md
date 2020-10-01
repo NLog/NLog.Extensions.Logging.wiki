@@ -69,7 +69,7 @@ namespace MyNamespace
             // ... other setup code
             builder.Services.AddLogging((loggingBuilder) =>
             {
-               // loggingBuilder.SetMinimumLevel(LogLevel.Trace); // Update default MEL-filter
+                // loggingBuilder.SetMinimumLevel(LogLevel.Trace); // Update default MEL-filter
                 loggingBuilder.AddNLog(new NLogProviderOptions() { ShutdownOnDispose = true });
             });
         }
