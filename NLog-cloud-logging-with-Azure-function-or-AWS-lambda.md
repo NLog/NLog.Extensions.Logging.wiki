@@ -53,9 +53,11 @@ namespace MyNamespace
 {
     public class Startup : FunctionsStartup
     {
+        readonly readonly NLog.Logger Loggger;
+
         public Startup()
         {
-            var logger = LogManager.Setup()
+            Loggger = LogManager.Setup()
                .SetupExtensions(e => e.AutoLoadAssemblies(false))
                .LoadConfigurationFromFile("nlog.config", optional: false)
                .LoadConfiguration(builder => builder.LogFactory.AutoShutdown = false)
