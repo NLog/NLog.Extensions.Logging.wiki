@@ -109,6 +109,22 @@ namespace MyServiceBusFunctions
 }
 ```
 
+## Writing to Azure Diagnostics Log Stream
+The [Azure Diagnostics Log Stream](https://docs.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs) ships any information written to files ending in .txt, .log, or .htm that are stored in the `/home/LogFiles` directory (`d:/home/logfiles`).
+
+It is just a matter of pointing the NLog-FileTarget to the folder `d:/home/logfiles/application`, and the AppService will automatically stream it.
+
+```xml
+<nlog>
+     <targets>
+         <target type="file" name="appfile" filename="d:/home/logfiles/application/app-${shortdate}.txt" />
+     </targets>
+     <rules>
+         <logger name="*" minLevel="Debug" writeTo="appFile" />
+     </rules>
+</nlog>
+```
+
 ## Redirect NLog to Microsoft Extension ILogger in Azure
 If you have a library that depends on NLog-Logging, and not interested in using NLog as Logging Provider. Then you can setup NLog to forward output to a standard Microsoft `ILogger` using `MicrosoftILoggerTarget`.
 
