@@ -117,7 +117,7 @@ It is just a matter of pointing the NLog-FileTarget to the folder `d:/home/logfi
 ```xml
 <nlog>
      <targets>
-         <target type="file" name="appfile" filename="d:/home/logfiles/application/app-${shortdate}.txt" />
+         <target type="file" name="appfile" filename="d:/home/logfiles/application/app-${shortdate}.txt" concurrentWrites="true" />
      </targets>
      <rules>
          <logger name="*" minLevel="Debug" writeTo="appFile" />
