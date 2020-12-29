@@ -9,7 +9,7 @@ NLog 4.5 supports properties captured from [structured logging](https://github.c
 _logger.LogDebug("Logon from {userid}", request.UserId);
 ```
 
-These properties can then be extracted using the [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) renderer.
+These properties can then be extracted using the [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) renderer. Or using the available [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout), [XmlLayout](https://github.com/NLog/NLog/wiki/XmlLayout) or [Log4jLayout](https://github.com/NLog/NLog/wiki/Log4JXmlEventLayout)
 
 ## BeginScope
 NLog.Extensions.Logging ver. 1.0 supports async properties captured from the BeginScope input parameter:
