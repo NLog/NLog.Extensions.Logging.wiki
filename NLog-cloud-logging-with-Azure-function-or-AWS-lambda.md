@@ -118,7 +118,7 @@ It is just a matter of pointing the NLog-FileTarget to the folder `d:/home/logfi
 <nlog>
      <targets async="true">
          <!-- Environment Variable %HOME% matches D:/Home -->
-         <target type="file" name="appfile" filename="${environment:HOME:cached=true}/logfiles/application/app-${shortdate}.txt" />
+         <target type="file" name="appfile" filename="${environment:HOME:cached=true}/logfiles/application/app-${shortdate}-${processid}.txt" />
      </targets>
      <rules>
          <logger name="*" minLevel="Debug" writeTo="appFile" />
