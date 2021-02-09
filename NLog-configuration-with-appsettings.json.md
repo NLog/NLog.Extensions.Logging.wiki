@@ -28,7 +28,7 @@ var logger = LogManager.Setup()
                        .GetCurrentClassLogger();
 ```
 
-> Manual loading of appsettings.json and fluent API:
+> Manual loading of appsettings.json with fluent API:
 
 ```c#
 var config = new ConfigurationBuilder()
