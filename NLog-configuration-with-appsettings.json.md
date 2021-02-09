@@ -18,6 +18,29 @@ var config = new ConfigurationBuilder()
 NLog.LogManager.Configuration = new NLogLoggingConfiguration(config.GetSection("NLog"));
 ```
 
+> Fluent API added with NLog.Web.AspNetCore ver. 4.9.3 
+
+Supports appsettings.json override by loading environment specific settings based on `ASPNETCORE_ENVIRONMENT`:
+
+```c#
+var logger = LogManager.Setup()
+                       .LoadConfigurationFromAppSettings()
+                       .GetCurrentClassLogger();
+```
+
+> Manual loading of appsettings.json and fluent API:
+
+```c#
+var config = new ConfigurationBuilder()
+                .SetBasePath(basePath ?? Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .AddJsonFile($"appsettings.{environment}.json", optional: true)
+                .AddEnvironmentVariables().Build();
+var logger = LogManager.Setup()
+                       .LoadConfigurationFromSection(config)
+                       .GetCurrentClassLogger();
+```
+
 ## Simple Json NLog Config Example
 ```json
 {
