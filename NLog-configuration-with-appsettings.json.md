@@ -1,9 +1,9 @@
 NLog's Configuration have always been highly configurable through XML. It is now also possible
 to configure NLog to parse the configuration from other sources.
 
-ℹ️ This will only work for ASP.NET Core and .NET Core applications, and it required the usage of [NLog.Extension.Logging](https://www.nuget.org/packages/NLog.Extension.Logging) or [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore) 
+ℹ️ This will only work for ASP.NET Core and .NET Core applications, and it required the usage of [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging) or [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore) 
 
-NLog.Extension.Logging is now able to load NLog's Configuration from Microsoft Extension ConfigurationSection.
+NLog.Extensions.Logging is now able to load NLog's Configuration from Microsoft Extension ConfigurationSection.
 
 ## Loading from appsettings.json
 
