@@ -73,7 +73,7 @@ var logger = LogManager.Setup()
 
 ## JSON Schema
 
-JSON Schema could be found here: https://nlog-project.org/schemas/appsettings.schema.json.
+JSON Schema is included in the official schema for `appsettings.json` files available at https://json.schemastore.org/appsettings.json.
 
 Please note it has no auto-completion for the target properties
 
