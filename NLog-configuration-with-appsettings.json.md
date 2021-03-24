@@ -92,7 +92,7 @@ Please note it has no auto-completion for the target properties
   "NLog": {
     "autoReload": true,
     "throwConfigExceptions": true,
-    "internalLogLevel": "info",
+    "internalLogLevel": "Info",
     "internalLogFile": "${basedir}/internal-nlog.txt",
     "extensions": [
       { "assembly": "NLog.Extensions.Logging" },
