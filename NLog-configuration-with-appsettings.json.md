@@ -47,6 +47,7 @@ var logger = LogManager.Setup()
   "NLog": {
     "throwConfigExceptions": true,
     "targets": {
+      "async": true,
       "logfile": {
         "type": "File",
         "fileName": "c:/temp/nlog-${shortdate}.log"
