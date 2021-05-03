@@ -287,6 +287,8 @@ Note one can also use more readable names instead of `"0"`. Ex. call them `"00_E
         }
 ```
 
+The wildcard rules (i.e., `"logger": "*"`) should be named to appear after more specific rules (i.e., `"logger": "Foo.*"`), otherwise the more specific rules will not take effect. Consider using a rule name such as `999_EverythingElse` for your wildcard rule to ensure it is sorted after other rules that are more specific.
+
 ### Case Sensitivity Issues in override:
 
 While the ASP.NET Core configuration system is not case sensitive, you must be aware that in some cases NLog is case sensitive.  For example, if you wanted to use an environment variable to override the `var_logdir` NLog variable in the configuration example above, you might be tempted to name the environment variable `NLOG__VARIABLES__VAR_LOGDIR`.  This variable will result in an NLog configuration error, because NLog is looking for a variable named `var_logdir`.  In order to work, your environment variable would need to be named `NLOG__VARIABLES__var_logdir`.
