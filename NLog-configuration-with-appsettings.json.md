@@ -249,20 +249,23 @@ It is also possible to adjust environment variables using `launchsettings.json`.
 The  [SplitGroup](https://github.com/NLog/NLog/wiki/SplitGroup-target)-target-wrapper can be used to introduce extra NLog-target output without changing logging-rules.
 
 ### Logging Rule Override
-Example of how one can override logging-rule `"0"` and introduce an additional logging-rule.
-
-Note one can also use more readable names instead of `"0"`. Ex. call them `"00_ErrorLog"`, `"01_DebugFile"`. It is important to keep the numeric-prefix because the order of NLog Logging Rules is important (Ex. final-rules). Be aware that the readable name is case-sensitive when during override.
+Example of how one can override logging-rule `"1"` and introduce an additional logging-rule `"99"`:
 
 > appsettings.json
 
 ```json
         "rules": {
             "0": {
+                "logger": "Microsoft.*",
+                "maxLevel": "Error",
+                "final": true
+            },
+            "1": {
                 "logger": "*",
                 "minLevel": "Error",
                 "writeTo": "errorFile,errorEmail"
             },
-            "1": {
+            "2": {
                 "logger": "*",
                 "minLevel": "Debug",
                 "writeTo": "debugFile"
@@ -274,12 +277,12 @@ Note one can also use more readable names instead of `"0"`. Ex. call them `"00_E
 
 ```json
         "rules": {
-            "0": {
+            "1": {
                 "logger": "*",
                 "minLevel": "Error",
                 "writeTo": "errorFile"
             },
-            "2": {
+            "99": {
                 "logger": "*",
                 "minLevel": "Debug",
                 "writeTo": "debugConsole"
@@ -287,7 +290,7 @@ Note one can also use more readable names instead of `"0"`. Ex. call them `"00_E
         }
 ```
 
-The wildcard rules (i.e., `"logger": "*"`) should be named to appear after more specific rules (i.e., `"logger": "Foo.*"`), otherwise the more specific rules will not take effect. Consider using a rule name such as `999_EverythingElse` for your wildcard rule to ensure it is sorted after other rules that are more specific.
+Note one can also use more readable names instead of `"0"`. Ex. call them `"01_ErrorLog"`, `"02_DebugFile"`. It is important to keep the numeric-prefix because the order of NLog Logging Rules are important (Ex. final-rules). For catch-all wildcard rules (Ex. `logger: "*"`) then consider using a high value like `"99_DebugConsole"` to ensure it is sorted after more specific rules. Be aware that the readable name is case-sensitive when doing override.
 
 ### Case Sensitivity Issues in override:
 
