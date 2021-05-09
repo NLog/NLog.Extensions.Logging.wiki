@@ -156,6 +156,16 @@ Please note it has no auto-completion for the target properties
             "condition": "level == LogLevel.Fatal",
             "foregroundColor": "Red",
             "backgroundColor": "White"
+          }],
+          "wordHighlightingRules": [
+          {
+            "regex": "on|off",
+            "foregroundColor": "DarkGreen"
+          },
+          {
+            "condition": "level == LogLevel.Debug",
+            "text": "[TEST]",
+            "foregroundColor": "Blue"
           }]
         }
       },
