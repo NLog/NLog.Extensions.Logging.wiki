@@ -174,16 +174,8 @@ Please note it has no auto-completion for the target properties
         "dbProvider": "System.Data.SqlClient",
         "connectionString": "Data Source=database server;Initial Catalog=database;Trusted_Connection=False;User Id=AppUser;Password=AppUserPassword;",
         "keepConnection": "true",
-        "commandText": "insert into dbo.log (Guid, MachineName,Timestamp,Level,Message,Logger,Callsite,Exception) values (@Guid, @MachineName, @Timestamp, @Level, @Message, @Logger, @Callsite, @Exception);",
+        "commandText": "insert into dbo.log (Timestamp,Level,Message,Logger,Callsite,Exception) values (@Timestamp, @Level, @Message, @Logger, @Callsite, @Exception);",
         "parameters": [
-          {
-            "name": "@Guid",
-            "layout": "${guid}"
-          },
-          {
-            "name": "@MachineName",
-            "layout": "${machinename}"
-          },
           {
             "name": "@Timestamp",
             "layout": "${date:format=o}",
