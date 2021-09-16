@@ -126,6 +126,8 @@ It is just a matter of pointing the NLog-FileTarget to the folder `d:/home/logfi
 </nlog>
 ```
 
+Notice that [Function-Execution-Logs will not be supported](https://stackoverflow.com/a/55254625/193178) for Azure Function App / Azure Web App. Instead one should consider [ApplicationInsights](https://www.nuget.org/packages/Microsoft.ApplicationInsights.NLogTarget/).
+
 ## Redirect NLog to Microsoft Extension ILogger in Azure
 If you have a library that depends on NLog-Logging, and not interested in using NLog as Logging Provider. Then you can setup NLog to forward output to a standard Microsoft `ILogger` using `MicrosoftILoggerTarget`.
 
