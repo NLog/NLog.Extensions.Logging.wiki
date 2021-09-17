@@ -54,7 +54,7 @@ public class MyClass
 This can be useful in unit-testing scenarios, or for utility-classes where logging output is not always necessary.
 
 ### How to create local ILogger for class instance ?
-This can be useful during application startup logging before the dependency injection system is fully initialized
+.NET Core 3 introduced [LoggerFactory.Create](https://docs.microsoft.com/dotnet/api/microsoft.extensions.logging.loggerfactory.create) that can be useful for application startup logging, before the dependency injection system is fully initialized
 
 ```c#
 var loggerFactory = LoggerFactory.Create(builder => builder.AddConsole());
