@@ -19,7 +19,7 @@ NLog `GetCurrentClassLogger` finds its Logger-Name using reflection tricks, but 
 
 ### How to get ILogger with dynamic Logger name ?
 
-If the class wants to generate output to multiple logger-objects, then NLog provides `LogManager.GetLogger("ExtraLog")`. But one have to do this to make it work with Microsoft ILogger:
+If the class wants to generate output to multiple logger-objects, then NLog provides `LogManager.GetLogger("ExtraLog")`. But for Microsoft ILogger then one must request [ILoggerFactory](https://docs.microsoft.com/dotnet/api/microsoft.extensions.logging.iloggerfactory) as input:
 
 ```c#
 public class MyClass
