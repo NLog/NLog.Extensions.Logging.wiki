@@ -1,5 +1,5 @@
 # Microsoft ILogger Injection
-Where NLog recommends having Logger as static class member, then Microsoft ILogger should be injected as input-parameter for the class-constructor:
+Where NLog recommends having [logger as static class variable](https://github.com/NLog/NLog/wiki/Tutorial#1-logger-should-be-a-static-variable-in-each-class), then Microsoft ILogger should be injected as input-parameter for the class-constructor:
 
 ```c#
 public class MyClass
