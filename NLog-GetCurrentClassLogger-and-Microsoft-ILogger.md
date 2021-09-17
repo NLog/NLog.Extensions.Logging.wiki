@@ -13,9 +13,9 @@ public class MyClass
 }
 ```
 
-NLog `GetCurrentClassLogger` finds its Logger-Name using reflection tricks, but the generic Microsoft `ILogger<MyClass>` extracts the Logger-Name from the generic-type. The Microsoft Dependency Injection has a small memory allocation overhead, as it will always allocate a new class-object for every `ILogger<MyClass>`-parameter.
-
 This introduces some extra noise for all class contructors. But it also makes it possible to have multiple Host-applications within the same process.
+
+NLog `GetCurrentClassLogger` finds its Logger-Name using reflection tricks, but the generic Microsoft `ILogger<MyClass>` extracts the Logger-Name from the generic-type. The Microsoft Dependency Injection has a small memory allocation overhead, as it will always allocate a new class-object for every `ILogger<MyClass>`-parameter.
 
 ### How to get ILogger with dynamic Logger name ?
 
