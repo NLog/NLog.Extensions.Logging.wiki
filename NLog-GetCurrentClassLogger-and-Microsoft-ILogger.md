@@ -37,7 +37,7 @@ public class MyClass
 
 ### How to create class instance without ILogger ?
 
-.NET Core 2 introduced the [NullLogger](https://docs.microsoft.com/dotnet/api/microsoft.extensions.logging.abstractions.nulllogger) and [NullLoggerFactory](https://docs.microsoft.com/dotnet/api/microsoft.extensions.logging.abstractions.nullloggerfactory) so one can do this:
+.NET Core 2 introduced [NullLogger](https://docs.microsoft.com/dotnet/api/microsoft.extensions.logging.abstractions.nulllogger) and [NullLoggerFactory](https://docs.microsoft.com/dotnet/api/microsoft.extensions.logging.abstractions.nullloggerfactory) so one can do this:
 
 ```c#
 public class MyClass
