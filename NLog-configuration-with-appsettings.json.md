@@ -208,7 +208,7 @@ Please note it has no auto-completion for the target properties
       {
         "logger": "*",
         "minLevel": "Trace",
-        "writeTo": "all-file, database"
+        "writeTo": "all-file"
       },
       {
         "logger": "Microsoft.*",
