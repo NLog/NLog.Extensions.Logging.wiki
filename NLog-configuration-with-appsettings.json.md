@@ -3,7 +3,7 @@ to configure NLog to parse the configuration from other sources.
 
 ℹ️ This will only work for ASP.NET Core and .NET Core applications, and it required the usage of [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging) or [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore) 
 
-NLog.Extensions.Logging is now able to load NLog's Configuration from Microsoft Extension ConfigurationSection.
+NLog.Extensions.Logging is now able to load NLog's Configuration from `appsettings.json` using Microsoft Extension ConfigurationSection.
 
 ## Loading from appsettings.json
 
