@@ -1,5 +1,5 @@
 # Microsoft ILogger Injection
-Microsoft `ILogger` should be injected as input-parameter for the class-constructor. This introduces some noise in the constuctor-parameters, and differs from having [NLog Logger as static class variable](https://github.com/NLog/NLog/wiki/Tutorial#1-logger-should-be-a-static-variable-in-each-class):
+Microsoft `ILogger` should be injected as input-parameter for the class-constructor. This introduces some noise in the constuctor-parameters, which differs from the advice from having [NLog Logger as static class variable](https://github.com/NLog/NLog/wiki/Tutorial#1-logger-should-be-a-static-variable-in-each-class):
 
 ```c#
 public class MyClass
