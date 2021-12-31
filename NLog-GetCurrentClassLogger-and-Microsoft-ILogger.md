@@ -63,3 +63,21 @@ logger.LogInformation("Starting...");
 ```
 
 This can also be used for unit-testing scenarios, as each test-scenario can have their own local LoggerFactory.
+
+### Comparison
+
+#### NLog Pros
+Pros of using NLog directly
+
+- Best performance
+- More options with the logger API, e.g. `Logger.WithProperty(..)`
+- Works in all platforms
+- No Dependency Injection needed which saves complexity. 
+
+#### Pros Microsoft.Extensions.Logging
+Pros of using NLog via Microsoft.Extensions.Logging:
+
+- Fully integrated with ASP.NET Core, e.g. Microsoft also writes to the logger API and that will be also captured (and possible filtered) by NLog
+- Writing to the logging abstraction will make your code log-library independent. 
+- Works well with .NET Core Dependency injection
+- [Load NLog configuration from appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json), instead of using XML file NLog.config.
