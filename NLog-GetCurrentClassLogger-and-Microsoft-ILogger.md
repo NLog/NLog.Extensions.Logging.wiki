@@ -64,6 +64,15 @@ logger.LogInformation("Starting...");
 
 This can also be used for unit-testing scenarios, as each test-scenario can have their own local LoggerFactory.
 
+### How to capture propeties with ILogger ?
+Microsoft `ILogger` has support for parsing of message-templates:
+
+```c#
+_logger.LogDebug("Logon from {userid}", request.UserId);
+```
+
+And also supports [Capturing custom LogEvent Propeties](NLog-properties-with-Microsoft-Extension-Logging)
+
 ### Comparison
 
 #### NLog Pros
