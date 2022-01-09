@@ -10,6 +10,7 @@ Note if just wanting to use NLog on .NET Core without Microsoft ILogger-abstract
 
 - [NLog GetCurrentClassLogger and Microsoft ILogger](NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
 - [NLog properties with Microsoft Extension Logging](NLog-properties-with-Microsoft-Extension-Logging)
+- [How to use structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
 - [NLog configuration with appsettings.json](NLog-configuration-with-appsettings.json)
 - [NLog Console vs AddConsole](NLog-Console-and-AddConsole)
 
