@@ -1,5 +1,18 @@
 ![NLog](https://nlog-project.org/images/NLog.png)
 
+## Welcome
+
+- NLog.Extensions.Logging - Adds NLog as LoggingProvider for Microsoft.Extension.Loggging. And supports [NLog config in appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json).
+- NLog.Extensions.Hosting - Adds NLog as LoggingProvider for Microsoft.Extension.Hosting. If running ASP.NET Core, then it is recommended to instad use [NLog.Web.AspNetCore-nuget-package](https://www.nuget.org/packages/NLog.Web.AspNetCore/).
+
+Note if just wanting to use NLog on .NET Core without Microsoft ILogger-abstraction, then just use the standard [NLog-nuget-package](https://www.nuget.org/packages/NLog).
+
+## Microsoft Logging and NLog Logging
+- [NLog GetCurrentClassLogger and Microsoft ILogger](NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
+- [NLog properties with Microsoft Extension Logging](NLog-properties-with-Microsoft-Extension-Logging)
+- [NLog configuration with appsettings.json](NLog-configuration-with-appsettings.json)
+- [NLog Console vs AddConsole](NLog-Console-and-AddConsole)
+
 ## Getting started
 - [Getting started with ASP.NET Core 6](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
 - [Getting started with ASP.NET Core 5](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-5)
@@ -11,5 +24,6 @@
 - [Multiple blogs to get started with ASP.NET Core and NLog](https://github.com/damienbod/AspNetCoreNlog)
 - [Using NLog with appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json)
 
+For configuration options: http://nlog-project.org/config/
 
-For platform support, please check http://nlog-project.org/config/ - there is a platform filter there.
+For general usage of NLog:  [NLog wiki](https://github.com/NLog/NLog/wiki)
