@@ -3,10 +3,10 @@
 ## Welcome
 
 - **NLog.Extensions.Logging** - Adds NLog as LoggingProvider for Microsoft.Extension.Loggging. And supports [NLog config in appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json).
-- **NLog.Extensions.Hosting** - Adds NLog as LoggingProvider for Microsoft.Extension.Hosting. If running ASP.NET Core, then it is recommended to instead use [NLog.Web.AspNetCore-nuget-package](https://www.nuget.org/packages/NLog.Web.AspNetCore/).
+- **NLog.Extensions.Hosting** - Adds NLog as LoggingProvider for Microsoft.Extension.Hosting. If running ASP.NET Core, then it is recommended to instead use [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/)-nuget-package.
 
 ## Microsoft Logging and NLog Logging
-Note if just wanting to use NLog on .NET Core without Microsoft ILogger-abstraction, then just use the standard [NLog-nuget-package](https://www.nuget.org/packages/NLog).
+Note if just wanting to use NLog on .NET Core without Microsoft ILogger-abstraction, then just use the standard [NLog](https://www.nuget.org/packages/NLog)-nuget-package.
 
 - [NLog GetCurrentClassLogger and Microsoft ILogger](NLog-GetCurrentClassLogger-and-Microsoft-ILogger)
 - [NLog properties with Microsoft Extension Logging](NLog-properties-with-Microsoft-Extension-Logging)
