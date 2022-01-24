@@ -12,7 +12,7 @@
 - [How to use structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging)
 - [NLog configuration with appsettings.json](NLog-configuration-with-appsettings.json)
 - [NLog Console vs AddConsole](NLog-Console-and-AddConsole)
-- [Capture System.DiagnosticSource.Activity with NLog](https://github.com/NLog/NLog.DiagnosticSource)
+- [Capture System.Diagnostics.Activity.Current with NLog](https://github.com/NLog/NLog.DiagnosticSource)
 
 Note if just wanting to use NLog on .NET Core without Microsoft ILogger-abstraction, then just use the standard [NLog](https://www.nuget.org/packages/NLog)-nuget-package.
 
