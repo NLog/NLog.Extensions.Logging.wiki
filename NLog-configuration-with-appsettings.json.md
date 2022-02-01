@@ -215,7 +215,7 @@ Please note it has no auto-completion for the target properties
             {
               "name": "",
               "layout": {
-              "type": "JsonLayout",
+                "type": "JsonLayout",
                 "includeallproperties": "true"
               }
             }]
