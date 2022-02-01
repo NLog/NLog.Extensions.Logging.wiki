@@ -202,6 +202,29 @@ Please note it has no auto-completion for the target properties
             "layout": "${exception:tostring}"
           }
         ]
+      },
+      "webFallback": {
+        "type": "FallbackGroup",
+        "returnToFirstOnSuccess": true,
+        "targets": {
+          "webPrimary": {
+            "type": "WebService",
+            "url": "http://localhost:1234/API/Post",
+            "protocol": "JsonPost",
+            "parameters": [
+            {
+              "name": "",
+              "layout": {
+              "type": "JsonLayout",
+                "includeallproperties": "true"
+              }
+            }]
+          },
+          "fileFallback": {
+            "type": "File",
+            "fileName": "${basedir}/logs/webfallback-${shortdate}.log"
+          }
+        }
       }
     },
     "rules": [
