@@ -207,7 +207,7 @@ Please note it has no auto-completion for the target properties
         "type": "FallbackGroup",
         "returnToFirstOnSuccess": true,
         "targets": {
-          "webPrimary": {
+          "1stWeb": {
             "type": "WebService",
             "url": "http://localhost:1234/API/Post",
             "protocol": "JsonPost",
@@ -220,7 +220,7 @@ Please note it has no auto-completion for the target properties
               }
             }]
           },
-          "fileFallback": {
+          "2ndFile": {
             "type": "File",
             "fileName": "${basedir}/logs/webfallback-${shortdate}.log"
           }
