@@ -5,6 +5,8 @@ to configure NLog to parse the configuration from other sources.
 
 NLog.Extensions.Logging is now able to load NLog's Configuration from `appsettings.json` using Microsoft Extension ConfigurationSection.
 
+NLog.Extensions.Logging also includes [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer), to lookup settings from `appsettings.json`.
+
 ## Loading from appsettings.json
 
 > Introduced with NLog.Extensions.Logging ver. 1.5.0
