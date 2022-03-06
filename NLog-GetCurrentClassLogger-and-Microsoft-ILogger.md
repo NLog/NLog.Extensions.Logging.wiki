@@ -13,9 +13,9 @@ public class MyClass
 }
 ```
 
-This introduces some extra noise for all class contructors. But it also makes it possible to have multiple Host-applications within the same process. And also gives better isolation when running unit-tests in parallel. But you must specify the generic `ILogger<T>` as contructor-parameter, or else the dependency injection will fail with `System.InvalidOperationException: 'Unable to resolve service for type 'Microsoft.Extensions.Logging.ILogger'`.
+This introduces some extra noise for all class contructors. But it also makes it possible to have multiple Host-applications within the same process. And also gives better isolation when running unit-tests in parallel. 
 
-NLog `GetCurrentClassLogger` finds its Logger-Name using reflection tricks, but the generic Microsoft `ILogger<MyClass>` extracts the Logger-Name from the generic-type. The Microsoft Dependency Injection has a small memory allocation overhead, as it will always allocate a new class-object for every `ILogger<MyClass>`-parameter.
+NLog `GetCurrentClassLogger` finds its Logger-Name using reflection tricks, but the generic Microsoft `ILogger<MyClass>` extracts the Logger-Name from the generic-type. The Microsoft Dependency Injection has a small memory allocation overhead, as it will always allocate a new class-object for every `ILogger<MyClass>`-parameter. And you must specify the generic `ILogger<T>` as contructor-parameter, or else the dependency injection will fail with `System.InvalidOperationException: 'Unable to resolve service for type 'Microsoft.Extensions.Logging.ILogger'`.
 
 ### How to get ILogger with dynamic Logger name ?
 
