@@ -28,4 +28,6 @@ Notice that the NLog [ColoredConsole-Target](https://github.com/NLog/NLog/wiki/C
 
 Notice that NLog [Console-Target](https://github.com/NLog/NLog/wiki/Console-target) has the option `WriteBuffer`, that will double its output performance when combined with `<targets async="true">`.
 
+Notice that [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging/) v1.7.5 introduces the layout-renderer [${MicrosoftConsoleLayout}](https://github.com/NLog/NLog/wiki/MicrosoftConsoleLayout), so one can replace the NLog config variables `${MicrosoftLayout}` + `${MicrosoftLevel}` with that.
+
 See also [Hosting Lifetime Startup Messages in Console](https://github.com/NLog/NLog.Web/wiki/Hosting-Lifetime-Startup-Messages)
