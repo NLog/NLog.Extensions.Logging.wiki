@@ -104,6 +104,9 @@ Please note it has no auto-completion for the target properties
     "variables": {
       "var_logdir": "c:/temp"
     },
+    "time": {
+      "type": "AccurateUTC"
+    },
     "default-wrapper": {
       "type": "AsyncWrapper",
       "overflowAction": "Block"
