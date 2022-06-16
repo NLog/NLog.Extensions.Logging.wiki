@@ -244,7 +244,7 @@ Please note it has no auto-completion for the target properties
         "logger": "*",
         "minLevel": "Debug",
         "writeTo": "own-console",
-        "filterDefaultAction: "Log",
+        "filterDefaultAction": "Log",
         "filters": {
           "whenRepeated": {
             "layout": "${message}",
