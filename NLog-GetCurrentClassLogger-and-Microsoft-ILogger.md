@@ -64,6 +64,8 @@ logger.LogInformation("Starting...");
 
 This can also be used for unit-testing scenarios, as each test-scenario can have their own local LoggerFactory.
 
+Maybe consider using `Lazy<LoggerFactory>` for creating a singleton, and then use it as custom fallback value (instead of `NullLoggerFactory`).
+
 ### How to capture propeties with ILogger ?
 Microsoft `ILogger` has support for [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging) with support of message-templates:
 
