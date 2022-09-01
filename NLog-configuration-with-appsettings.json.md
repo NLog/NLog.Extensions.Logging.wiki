@@ -89,7 +89,8 @@ Please note it has no auto-completion for the target properties
       "Default": "Debug"
     },
     "NLog": {
-      "IncludeScopes": true
+      "IncludeScopes": true,
+      "RemoveLoggerFactoryFilter": true
     }
   },
   "NLog": {
