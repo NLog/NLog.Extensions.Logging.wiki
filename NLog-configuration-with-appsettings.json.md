@@ -325,5 +325,25 @@ Note one can also use more readable names instead of `"0"`. Ex. call them `"01_E
 
 While the ASP.NET Core configuration system is not case sensitive, you must be aware that in some cases NLog is case sensitive.  For example, if you wanted to use an environment variable to override the `var_logdir` NLog variable in the configuration example above, you might be tempted to name the environment variable `NLOG__VARIABLES__VAR_LOGDIR`.  This variable will result in an NLog configuration error, because NLog is looking for a variable named `var_logdir`.  In order to work, your environment variable would need to be named `NLOG__VARIABLES__var_logdir`.
 
+### Dynamic override Logging Rules LogLevel
+NLog 4.6.4 enables use of dynamic LogLevel values in the Logging Rules. So instead of overriding values in the invidual Logging Rules, then you can just override the LogLevel-values using `${configsetting}`.
+
+Alternative then one can also override the LogLevel when debugging the application locally:
+```c#
+#if DEBUG
+        // First thing
+        NLog.GlobalDiagnosticsContext.Set("DebugLogLevel", "Off");
+        NLog.LogManager.ReconfigureExistingLoggers();
+#endif
+```
+```json
+      {
+        "logger": "*",
+        "minLevel": "${gdc:DebugLogLevel:whenEmpty=Info}",
+        "writeTo": "database"
+      }
+```
+See also: [Dynamic Routing Rules](https://github.com/NLog/NLog/wiki/Filtering-log-messages#semi-dynamic-routing-rules)
+
 ### SplitGroup Target Wrapper
 The  [SplitGroup](https://github.com/NLog/NLog/wiki/SplitGroup-target)-target-wrapper can be used to introduce extra NLog-target output without changing logging-rules.
