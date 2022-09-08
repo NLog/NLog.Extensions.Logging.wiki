@@ -332,7 +332,7 @@ Alternative then one can also override the LogLevel when debugging the applicati
 ```c#
 #if DEBUG
         // First thing
-        NLog.GlobalDiagnosticsContext.Set("DebugLogLevel", "Off");
+        NLog.GlobalDiagnosticsContext.Set("DebugLogLevel", "Debug");
         NLog.LogManager.ReconfigureExistingLoggers();
 #endif
 ```
@@ -340,7 +340,7 @@ Alternative then one can also override the LogLevel when debugging the applicati
       {
         "logger": "*",
         "minLevel": "${gdc:DebugLogLevel:whenEmpty=Info}",
-        "writeTo": "database"
+        "writeTo": "file"
       }
 ```
 See also: [Dynamic Routing Rules](https://github.com/NLog/NLog/wiki/Filtering-log-messages#semi-dynamic-routing-rules)
