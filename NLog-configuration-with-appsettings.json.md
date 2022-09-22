@@ -345,5 +345,4 @@ Alternative then one can also override the LogLevel when debugging the applicati
 ```
 See also: [Dynamic Routing Rules](https://github.com/NLog/NLog/wiki/Filtering-log-messages#semi-dynamic-routing-rules)
 
-### SplitGroup Target Wrapper
-The  [SplitGroup](https://github.com/NLog/NLog/wiki/SplitGroup-target)-target-wrapper can be used to introduce extra NLog-target output without changing logging-rules.
+See also: [Environment specific NLog Logging Configuration](https://github.com/NLog/NLog/wiki/Environment-specific-NLog-Logging-Configuration)
