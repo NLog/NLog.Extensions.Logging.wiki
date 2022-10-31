@@ -16,4 +16,4 @@ NLog Extension Logging ver. 1.4.0 adds support for binding the option-properties
 }
 ```
 
-Just make sure to call `UseNLog()`, or if using `AddNLog` then add `IConfiguration` as parameter.
+When using `UseNLog()` or `AddNLog()` then NLog Logging-Provider will automatically apply `IConfiguration` from Host-Builder.
