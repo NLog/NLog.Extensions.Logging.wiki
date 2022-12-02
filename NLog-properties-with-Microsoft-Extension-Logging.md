@@ -21,11 +21,15 @@ using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", req
 }
 ```
 
-These async properties can then be extracted using the [${mdlc}](https://github.com/NLog/NLog/wiki/MDLC-Layout-Renderer) renderer
+It is possible to output the context-state from `BeginScope` using these NLog LayoutRenderers:
 
-Notice with `BeginScope` then [${ndlctiming}](https://github.com/NLog/NLog/wiki/NdlcTiming-Layout-Renderer) can be used to extract the timespan from scope was started and logevent was made. This can be used for showing current duration of the active request.
+- [${scopeproperty}](https://github.com/NLog/NLog/wiki/ScopeProperty-Layout-Renderer) - Output a single property from ScopeContext
+- [${scopenested}](https://github.com/NLog/NLog/wiki/ScopeNested-Layout-Renderer) - Output entire nested context from ScopeContext
+- [${scopetiming}](https://github.com/NLog/NLog/wiki/ScopeTiming-Layout-Renderer) - Output timings from ScopeContext
+- [${all-event-properties:includeScopeProperties=true}](https://github.com/NLog/NLog/wiki/All-Event-Properties-Layout-Renderer) - Output all properties from ScopeContext
+- [JsonLayout](https://github-wiki-see.page/m/NLog/NLog/wiki/JsonLayout) with `IncludeScopeProperties = true`  - Output all properties from ScopeContext in JSON
 
-Notice with .NET5 then Microsoft have started using [System.Diagnostics.Activity.Current](https://github.com/NLog/NLog.DiagnosticSource) for context-state instead of `BeginScope`. If you have legacy code that depend on the old way, then NLog can simulate it by setting `NLogProviderOptions.IncludeActivityIdsWithBeginScope` to `true`.
+Notice with .NET5 / .NET6 then Microsoft have started using [System.Diagnostics.Activity.Current](https://github.com/NLog/NLog.DiagnosticSource) for context-state instead of `BeginScope`. If you have legacy code that depend on the old way, then NLog can simulate it by setting `NLogProviderOptions.IncludeActivityIdsWithBeginScope` to `true`.
 
 ## Log&lt;TState&gt; Simple
 Microsoft Extension Logging can log any kind of TState-object, when using the direct Log-method instead of the extension methods.
