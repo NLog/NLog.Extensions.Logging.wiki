@@ -27,7 +27,7 @@ It is possible to output the [context-state](https://github.com/NLog/NLog/wiki/C
 - [${scopenested}](https://github.com/NLog/NLog/wiki/ScopeNested-Layout-Renderer) - Output entire nested context from ScopeContext
 - [${scopetiming}](https://github.com/NLog/NLog/wiki/ScopeTiming-Layout-Renderer) - Output timings from ScopeContext
 - [${all-event-properties:includeScopeProperties=true}](https://github.com/NLog/NLog/wiki/All-Event-Properties-Layout-Renderer) - Output all properties from ScopeContext
-- [JsonLayout](https://github-wiki-see.page/m/NLog/NLog/wiki/JsonLayout) with `IncludeScopeProperties = true`  - Output all properties from ScopeContext in JSON
+- [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout) with `IncludeScopeProperties = true`  - Output all properties from ScopeContext in JSON
 
 Notice with .NET5 / .NET6 then Microsoft have started using [System.Diagnostics.Activity.Current](https://github.com/NLog/NLog.DiagnosticSource) for context-state instead of `BeginScope`. If you have legacy code that depend on the old way, then NLog can simulate it by setting `NLogProviderOptions.IncludeActivityIdsWithBeginScope` to `true`.
 
