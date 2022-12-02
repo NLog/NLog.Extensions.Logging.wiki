@@ -21,7 +21,7 @@ using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", req
 }
 ```
 
-It is possible to output the context-state from `BeginScope` using these NLog LayoutRenderers:
+It is possible to output the [context-state](https://github.com/NLog/NLog/wiki/Context) from `BeginScope` using these NLog LayoutRenderers:
 
 - [${scopeproperty}](https://github.com/NLog/NLog/wiki/ScopeProperty-Layout-Renderer) - Output a single property from ScopeContext
 - [${scopenested}](https://github.com/NLog/NLog/wiki/ScopeNested-Layout-Renderer) - Output entire nested context from ScopeContext
