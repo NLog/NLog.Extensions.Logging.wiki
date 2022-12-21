@@ -100,7 +100,8 @@ Please note it has no auto-completion for the target properties
     "internalLogFile": "${basedir}/internal-nlog.txt",
     "extensions": [
       { "assembly": "NLog.Extensions.Logging" },
-      { "assembly": "NLog.Web.AspNetCore" }
+      { "assembly": "NLog.Web.AspNetCore" },
+      { "assembly": "NLog.Database" }
     ],
     "variables": {
       "var_logdir": "c:/temp"
