@@ -278,6 +278,8 @@ This can also be used for the NLog-config, so one can have special NLog targets 
 
 It is also possible to adjust environment variables using `launchsettings.json`. Ex: `"environmentVariables": {            "NLOG_RULES_0_MINLEVEL": "Info" }`
 
+See also: [Environment specific NLog Logging Configuration](https://github.com/NLog/NLog/wiki/Environment-specific-NLog-Logging-Configuration)
+
 ### Logging Rule Override
 Example of how one can override logging-rule `"1"` and introduce an additional logging-rule `"99"`:
 
@@ -345,5 +347,3 @@ Alternative then one can also override the LogLevel when debugging the applicati
       }
 ```
 See also: [Dynamic Routing Rules](https://github.com/NLog/NLog/wiki/Filtering-log-messages#semi-dynamic-routing-rules)
-
-See also: [Environment specific NLog Logging Configuration](https://github.com/NLog/NLog/wiki/Environment-specific-NLog-Logging-Configuration)
