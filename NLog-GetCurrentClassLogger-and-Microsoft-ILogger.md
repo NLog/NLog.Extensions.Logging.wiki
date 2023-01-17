@@ -73,7 +73,7 @@ Microsoft `ILogger` has support for [structured logging](https://github.com/NLog
 _logger.LogDebug("Logon from {userid}", request.UserId);
 ```
 
-It is also possible to [Capture custom LogEvent Propeties](NLog-properties-with-Microsoft-Extension-Logging)
+It is also possible to [Capture custom LogEvent Properties](NLog-properties-with-Microsoft-Extension-Logging)
 
 ### Comparison
 
