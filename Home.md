@@ -2,7 +2,7 @@
 
 ## Welcome
 
-- **NLog.Extensions.Logging** - Provides `AddNLog()` to register NLog as LoggingProvider for Microsoft.Extension.Loggging. And supports [NLog config in appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json).
+- **NLog.Extensions.Logging** - Provides `AddNLog()` to register NLog as LoggingProvider for Microsoft.Extension.Logging. And supports [NLog config in appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json).
 - **NLog.Extensions.Hosting** - Provides `UseNLog()` to register NLog as LoggingProvider for Microsoft.Extension.Hosting. If running ASP.NET Core, then it is recommended to instead use [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore/)-nuget-package.
 
 ## Microsoft Logging and NLog Logging
