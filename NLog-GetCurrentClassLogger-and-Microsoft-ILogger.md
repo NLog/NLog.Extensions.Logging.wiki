@@ -80,7 +80,7 @@ It is also possible to [Capture custom LogEvent Properties](NLog-properties-with
 #### NLog Pros
 Pros of using NLog directly
 
-- Best performance by remove layer of indirection and allowing [deferred formatting](Performance).
+- Best performance by remove layer of indirection and allowing [deferred formatting](https://github.com/NLog/NLog/Performance).
 - More options with the logger API, e.g. `Logger.WithProperty(..)`
 - Works in all platforms
 - No Dependency Injection needed which saves complexity. 
