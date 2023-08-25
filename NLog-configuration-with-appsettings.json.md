@@ -324,7 +324,9 @@ Example of how one can override logging-rule `"1"` and introduce an additional l
 
 Note one can also use more readable names instead of `"0"`. Ex. call them `"01_ErrorLog"`, `"02_DebugFile"`. It is important to keep the numeric-prefix because the order of NLog Logging Rules are important (Ex. final-rules). For catch-all wildcard rules (Ex. `logger: "*"`) then consider using a high value like `"99_DebugConsole"` to ensure it is sorted after more specific rules. Be aware that the readable name is case-sensitive when doing override.
 
-### Case Sensitivity Issues in override:
+### Case Sensitivity Issues in override with NLog v4
+
+> NLog v5 has changed and is not case-sensitive when resolving config variables
 
 While the ASP.NET Core configuration system is not case sensitive, you must be aware that in some cases NLog is case sensitive.  For example, if you wanted to use an environment variable to override the `var_logdir` NLog variable in the configuration example above, you might be tempted to name the environment variable `NLOG__VARIABLES__VAR_LOGDIR`.  This variable will result in an NLog configuration error, because NLog is looking for a variable named `var_logdir`.  In order to work, your environment variable would need to be named `NLOG__VARIABLES__var_logdir`.
 
