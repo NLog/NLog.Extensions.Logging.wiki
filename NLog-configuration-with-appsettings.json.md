@@ -7,7 +7,7 @@ Microsoft Extension Configuration can be initialized from many different sources
 
 NLog.Extensions.Logging makes it possible to load NLog-configuration from appsettings.json with help from `NLogLoggingConfiguration` or `LoadConfigurationFromSection`.
 
-NLog.Extensions.Logging also includes [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer), to lookup settings from `appsettings.json`.
+NLog.Extensions.Logging also includes [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer), to lookup settings from `appsettings.json`. Can also be used together with the `NLog.config`-xml-file.
 
 ## Loading from appsettings.json
 
