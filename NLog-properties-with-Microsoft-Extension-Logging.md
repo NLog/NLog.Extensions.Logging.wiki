@@ -11,6 +11,16 @@ _logger.LogDebug("Logon from {userid}", request.UserId);
 
 These properties can then be extracted using the [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) renderer. Or using the available [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout), [XmlLayout](https://github.com/NLog/NLog/wiki/XmlLayout) or [Log4jLayout](https://github.com/NLog/NLog/wiki/Log4JXmlEventLayout)
 
+One and also abuse it like this:
+```c#
+var properties = new Dictionary<string, object>();
+properties["userid"] = request.UserId; // Add as many as you like
+var stringBuilder = new StringBuilder();
+foreach (var property in properties)
+    strinbBuilder.Append('{').Append(property.Key).Append("} - ");
+_logger.LogDebug(stringBuilder.ToString(), properties.Values.ToArray());
+```
+
 ## BeginScope
 NLog.Extensions.Logging ver. 1.0 supports async properties captured from the BeginScope input parameter:
 
