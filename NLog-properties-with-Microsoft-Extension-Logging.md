@@ -15,7 +15,7 @@ It is possible to abuse it like this (but it is not optimal):
 ```c#
 var properties = new Dictionary<string, object>();
 properties["userid"] = request.UserId; // Add as many as you like
-var stringBuilder = new StringBuilder("MyLogEvent");
+var stringBuilder = new StringBuilder("MyLogMessage");
 foreach (var property in properties)
     strinbBuilder.Append(" - {").Append(property.Key).Append('}');
 _logger.LogDebug(stringBuilder.ToString(), properties.Values.ToArray());
