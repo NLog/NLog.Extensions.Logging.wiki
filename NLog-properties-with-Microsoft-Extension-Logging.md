@@ -1,15 +1,10 @@
-The official extension methods in Microsoft Extension Logging does not provide any obvious way to provide custom NLog properties.
-
-But there are still different options available:
-
-## Message Templates
-NLog 4.5 supports properties captured from [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging) message templates:
-
+## Message Template
+Microsoft Extension Logging supports message templates for [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging):
 ```c#
 _logger.LogDebug("Logon from {userid}", request.UserId);
 ```
 
-These properties can then be extracted using the [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) renderer. Or using the available [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout), [XmlLayout](https://github.com/NLog/NLog/wiki/XmlLayout) or [Log4jLayout](https://github.com/NLog/NLog/wiki/Log4JXmlEventLayout)
+The NLog Logging Provider will capture these as NLog LogEventInfo.Properties, which can be included in NLog target output using [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) renderer. Or using the advanced NLog Lauouts [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout), [XmlLayout](https://github.com/NLog/NLog/wiki/XmlLayout), [Log4jLayout](https://github.com/NLog/NLog/wiki/Log4JXmlEventLayout) etc.
 
 It is possible to abuse it like this (but it is not optimal):
 ```c#
