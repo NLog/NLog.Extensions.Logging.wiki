@@ -57,7 +57,7 @@ var logger = LogManager.Setup()
         "fileName": "c:/temp/nlog-${shortdate}.log"
       },
       "logconsole": {
-        "type": "Console"
+        "type": "ColoredConsole"
       }
     },
     "rules": [
