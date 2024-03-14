@@ -155,7 +155,7 @@ Please note it has no auto-completion for the target properties
         "messageLimit": 100,
         "target": {
           "type": "ColoredConsole",
-          "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${uppercase:${level}}|${logger}|${message} ${exception:format=tostring}|${callsite}",
+          "layout": "${longdate}|${event-properties:item=EventId_Id:whenEmpty=0}|${level:uppercase=true}|${logger}|${message} ${exception:format=tostring}",
           "rowHighlightingRules": [
           {
             "condition": "level == LogLevel.Error",
@@ -183,7 +183,7 @@ Please note it has no auto-completion for the target properties
         "dbProvider": "System.Data.SqlClient",
         "connectionString": "Data Source=database server;Initial Catalog=database;Trusted_Connection=False;User Id=AppUser;Password=AppUserPassword;",
         "keepConnection": "true",
-        "commandText": "insert into dbo.log (Timestamp,Level,Message,Logger,Callsite,Exception) values (@Timestamp, @Level, @Message, @Logger, @Callsite, @Exception);",
+        "commandText": "insert into dbo.log (Timestamp,Level,Message,Logger,Exception) values (@Timestamp, @Level, @Message, @Logger, @Exception);",
         "parameters": [
           {
             "name": "@Timestamp",
@@ -201,10 +201,6 @@ Please note it has no auto-completion for the target properties
           {
             "name": "@Logger",
             "layout": "${logger}"
-          },
-          {
-            "name": "@Callsite",
-            "layout": "${callsite}"
           },
           {
             "name": "@Exception",
