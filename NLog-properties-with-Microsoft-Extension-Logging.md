@@ -4,7 +4,7 @@ Microsoft Extension Logging supports message templates for [structured logging](
 _logger.LogDebug("Logon from {userid}", request.UserId);
 ```
 
-The NLog Logging Provider will capture these as NLog LogEventInfo.Properties, which can be included in NLog target output using [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) renderer. Or using the advanced NLog Lauouts [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout), [XmlLayout](https://github.com/NLog/NLog/wiki/XmlLayout), [Log4jLayout](https://github.com/NLog/NLog/wiki/Log4JXmlEventLayout) etc.
+The NLog Logging Provider will capture these as NLog LogEventInfo.Properties, which can be included in NLog target output using [${event-properties}](https://github.com/NLog/NLog/wiki/EventProperties-Layout-Renderer) renderer. Or using the advanced NLog Layouts [JsonLayout](https://github.com/NLog/NLog/wiki/JsonLayout), [XmlLayout](https://github.com/NLog/NLog/wiki/XmlLayout), [Log4jLayout](https://github.com/NLog/NLog/wiki/Log4JXmlEventLayout) etc.
 
 This can be abused (but it is not optimal):
 ```c#
@@ -12,7 +12,7 @@ var properties = new Dictionary<string, object>();
 properties["userid"] = request.UserId; // Add as many as you like
 var stringBuilder = new StringBuilder("MyLogMessage");
 foreach (var property in properties)
-    strinbBuilder.Append(" - {").Append(property.Key).Append('}');
+    stringBuilder.Append(" - {").Append(property.Key).Append('}');
 _logger.LogDebug(stringBuilder.ToString(), properties.Values.ToArray());
 ```
 
