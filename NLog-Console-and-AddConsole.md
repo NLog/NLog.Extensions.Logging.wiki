@@ -10,10 +10,10 @@ The Microsoft AddConsole is asynchronous by default, but the [console is still v
     <target name="console" xsi:type="Console" layout="${MicrosoftLayout}" writeBuffer="true" />
 
     <target name="colorconsole" xsi:type="ColoredConsole" layout="${MicrosoftLayout}" useDefaultRowHighlightingRules="false">
-      <highlight-word foregroundColor="DarkGreen" regex="^info" />
-      <highlight-word foregroundColor="Yellow" regex="^warn" />
-      <highlight-word foregroundColor="Black" backgroundColor="Red" regex="^fail" />
-      <highlight-word foregroundColor="White" backgroundColor="Red" regex="^crit" />
+      <highlight-word foregroundColor="DarkGreen" text="info" wholeWords="true" />
+      <highlight-word foregroundColor="Yellow" text="warn" wholeWords="true" />
+      <highlight-word foregroundColor="Black" backgroundColor="Red" text="fail" wholeWords="true" />
+      <highlight-word foregroundColor="White" backgroundColor="Red" text="crit" wholeWords="true" />
     </target>
   </targets>
 
