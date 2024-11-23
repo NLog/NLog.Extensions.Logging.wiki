@@ -20,8 +20,8 @@ Things that can benefit from being shared across multiple calls:
 - Logging Framework
 - Database connection pool
 
-#### Disable auto loading of NLog extension
-NLog can be slow to initialize because it scans for assemblies that might be relevant for loading NLog.config. The startup overhead (5-10 ms) from the scanning is not an issue for normal service-application. But for cloud functions then it is a long time to wait.
+#### Disable auto loading of NLog extension for NLog v4
+NLog v4 can be slow to initialize because it scans for assemblies that might be relevant for loading NLog.config. The startup overhead (5-10 ms) from the scanning is not an issue for normal service-application. But for cloud functions then it is a long time to wait.
 
 One can disable the scanning with this line, before having created the first NLog Logger-object:
 
@@ -29,6 +29,8 @@ One can disable the scanning with this line, before having created the first NLo
 NLog.Config.ConfigurationItemFactory.Default = new 
    NLog.Config.ConfigurationItemFactory(typeof(NLog.ILogger).GetTypeInfo().Assembly);
 ```
+
+NLog v5 no longer automatically scans for NLog extensions assemblies for faster startup by default.
 
 ## Writing to ILambdaContext ILambdaLogger in AWS
 ```c#
