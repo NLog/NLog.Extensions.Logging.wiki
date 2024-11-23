@@ -148,10 +148,21 @@ If you have a library that depends on NLog-Logging, and not interested in using 
 
 ```c#
 var loggerTarget = new NLog.Extensions.Logging.MicrosoftILoggerTarget(azureILogger);
-loggerTarget.Layout = new NLog.Layouts.Layout("${message}${exception:format=tostring}");  // Can also be JsonLayout
+loggerTarget.Layout = new NLog.Layouts.SimpleLayout("${message}${exception:format=tostring}");  // Can also be JsonLayout
 var nlogConfig = new NLog.Config.LoggingConfiguration();
 nlogConfig.AddRuleForAllLevels(loggerTarget);
 NLog.LogManager.Configuration = nlogConfig;
+var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
+nlogLogger.Info("Hello World");
+```
+
+NLog v5 allows you to use the [Fluent Configuration API](https://github.com/NLog/NLog/wiki/Fluent-Configuration-API)
+```c#
+NLog.LogManager.Setup().LoadConfiguration(cfg => {
+    var loggerTarget = new NLog.Extensions.Logging.MicrosoftILoggerTarget(azureILogger);
+    loggerTarget.Layout = new NLog.Layouts.SimpleLayout("${message}${exception:format=tostring}");  // Can also be JsonLayout
+    cfg.ForLogger().FilterMinLevel(LogLevel.Info).WriteTo(loggerTarget);
+});
 var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
 nlogLogger.Info("Hello World");
 ```
