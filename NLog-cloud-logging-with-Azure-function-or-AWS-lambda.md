@@ -33,12 +33,25 @@ NLog.Config.ConfigurationItemFactory.Default = new
 ## Writing to ILambdaContext ILambdaLogger in AWS
 ```c#
 var lambdaLogger = lambaContext.Logger;
-var targetLayout = new NLog.Layouts.Layout("${message}${exception:format=tostring}");  // Can also be JsonLayout
+var targetLayout = new NLog.Layouts.SimpleLayout("${message}${exception:format=tostring}");  // Can also be JsonLayout
 var loggerTarget = new NLog.Targets.MethodCallTarget("MyTarget", (logEvent,parms) => lambdaLogger.LogLine(parms[0].ToString()));
 loggerTarget.Parameters.Add(new NLog.Targets.MethodCallParameter(targetLayout);
 var nlogConfig = new NLog.Config.LoggingConfiguration();
 nlogConfig.AddRuleForAllLevels(loggerTarget);
 NLog.LogManager.Configuration = nlogConfig;
+var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
+nlogLogger.Info("Hello World");
+```
+
+NLog v5 allows you to use the [[Fluent Configuration API]]:
+```c#
+var lambdaLogger = lambaContext.Logger;
+NLog.LogManager.Setup().LoadConfiguration(cfg => {
+    var targetLayout = new NLog.Layouts.SimpleLayout("${message}${exception:format=tostring}");  // Can also be JsonLayout
+    var loggerTarget = new NLog.Targets.MethodCallTarget("MyTarget", (logEvent,parms) => lambdaLogger.LogLine(parms[0].ToString()));
+    loggerTarget.Parameters.Add(new NLog.Targets.MethodCallParameter(targetLayout);
+    cfg.ForLogger().FilterMinLevel(LogLevel.Info).WriteTo(loggerTarget);
+});
 var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
 nlogLogger.Info("Hello World");
 ```
