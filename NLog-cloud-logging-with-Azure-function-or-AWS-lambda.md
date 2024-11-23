@@ -43,7 +43,7 @@ var nlogLogger = NLog.LogManager.GetCurrentClassLogger();
 nlogLogger.Info("Hello World");
 ```
 
-NLog v5 allows you to use the [[Fluent Configuration API]]:
+NLog v5 allows you to use the [Fluent Configuration API](https://github.com/NLog/NLog/wiki/Fluent-Configuration-API)
 ```c#
 var lambdaLogger = lambaContext.Logger;
 NLog.LogManager.Setup().LoadConfiguration(cfg => {
