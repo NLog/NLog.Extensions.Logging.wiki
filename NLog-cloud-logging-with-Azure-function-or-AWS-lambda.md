@@ -114,7 +114,7 @@ When using NLog directly (Without `[FunctionsStartup]` as shown above), then it 
 ```c#
 namespace MyServiceBusFunctions
 {
-   static readonly NLog.Logger Log = LogManager.GetLogger("MyFunction");
+   static readonly NLog.Logger Log = NLog.LogManager.GetLogger("MyFunction");
 
    [FunctionName( "MyFunction" )]
    public static void Run( [ServiceBusTrigger( "TestTopicName", "TestSubscriptionName", Connection = "TestSubscriptionConnectionString" )] string messageContents, ExecutionContext context, int deliveryCount, DateTime enqueuedTimeUtc, string messageId )
