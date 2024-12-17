@@ -111,7 +111,7 @@ Please note it has no auto-completion for the target properties
     "time": {
       "type": "AccurateUTC"
     },
-    "default-wrapper": {
+    "TargetDefaultWrapper": {
       "type": "AsyncWrapper",
       "overflowAction": "Block"
     },
