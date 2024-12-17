@@ -32,7 +32,7 @@ var logger = LogManager.Setup()
                        .GetCurrentClassLogger();
 ```
 
-> Manual loading of appsettings.json with fluent API:
+> Fluent API added with NLog.Extensions.Logging ver. 1.6.3
 
 ```c#
 var config = new ConfigurationBuilder()
