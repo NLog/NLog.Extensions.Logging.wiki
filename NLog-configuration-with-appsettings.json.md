@@ -272,9 +272,22 @@ ASP.NET Core uses the environment variable `ASPNETCORE_ENVIRONMENT` to configure
 - appsettings.Production.json - Production specific settings.
 - appsettings.Development.json - Development specific settings.
 
-This can also be used for the NLog-config, so one can have special NLog targets for a certain environment
+This can also be used for the NLog-config, so one can have special NLog targets for a certain environment. Example to specify environment-specific NLog configuration-variables (Ex. ``appsettings.Development.json`) and merge them into the default-configuration:
+```json
+{
+  "NLog": {
+    "variables": {
+      "MinLevelInfo": "Debug"
+    }
+}
+```
 
-It is also possible to adjust environment variables using `launchsettings.json`. Ex: `"environmentVariables": {            "NLOG_RULES_0_MINLEVEL": "Info" }`
+It is also possible to adjust environment variables using `launchsettings.json`:
+```json
+"environmentVariables": {
+   "NLOG_RULES_0_MINLEVEL": "Info"
+}
+```
 
 See also: [Environment specific NLog Logging Configuration](https://github.com/NLog/NLog/wiki/Environment-specific-NLog-Logging-Configuration)
 
