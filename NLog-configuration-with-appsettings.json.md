@@ -335,7 +335,7 @@ Example of how one can override logging-rule `"1"` and introduce an additional l
 
 Note one can also use more readable names instead of `"0"`. Ex. call them `"01_ErrorLog"`, `"02_DebugFile"`. It is important to keep the numeric-prefix because the order of NLog Logging Rules are important (Ex. final-rules). For catch-all wildcard rules (Ex. `logger: "*"`) then consider using a high value like `"99_DebugConsole"` to ensure it is sorted after more specific rules. Be aware that the readable name is case-sensitive when doing override.
 
-Instead of overriding the specific Logging-Rules, then it might be easier use NLog Config Variables to set LoggingRule-values, and then just override the NLog Config Variables in the environment-specific (Ex. `appsettings.Development.json`):
+Instead of overriding the specific Logging-Rules, then it might be easier to use NLog Config Variables when assigning LoggingRule-values, and then just override the NLog Config Variables in the environment-specific (Ex. `appsettings.Development.json`):
 ```json
 {
   "NLog": {
