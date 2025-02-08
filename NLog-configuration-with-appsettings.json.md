@@ -277,7 +277,8 @@ This can also be used for the NLog-config, so one can have special NLog targets 
 {
   "NLog": {
     "variables": {
-      "MinLevelInfo": "Debug"
+      "DefaultMinLevel": "Debug",
+      "DefaultTargetNames": "logfile"
     }
 }
 ```
@@ -340,7 +341,8 @@ Instead of overriding the specific Logging-Rules, then it might be easier to use
 {
   "NLog": {
     "variables": {
-      "MinLevelInfo": "Debug"
+      "DefaultMinLevel": "Debug",
+      "DefaultTargetNames": "logfile"
     }
 }
 ```
