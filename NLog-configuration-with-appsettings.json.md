@@ -5,7 +5,7 @@ Microsoft Extension Configuration can be initialized from many different sources
 - [NLog.Extensions.Logging](https://www.nuget.org/packages/NLog.Extensions.Logging)
 - [NLog.Web.AspNetCore](https://www.nuget.org/packages/NLog.Web.AspNetCore) - ASP.NET Core applications.
 
-NLog.Extensions.Logging makes it possible to load NLog-configuration from appsettings.json with help from `NLogLoggingConfiguration` or `LoadConfigurationFromSection`.
+NLog.Extensions.Logging makes it possible to load NLog-configuration from `appsettings.json`-file with help from `NLogLoggingConfiguration` or `LoadConfigurationFromSection`. NLog v5 automatically scans for `"NLog"`-section and loads NLog-configuration when using `UseNLog()` or `AddNLog()`.
 
 NLog.Extensions.Logging also includes [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer), to lookup settings from `appsettings.json`. Also supported when loading NLog configuration from `NLog.config`-xml-file.
 
