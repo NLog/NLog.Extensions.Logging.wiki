@@ -66,7 +66,16 @@ This can also be used for unit-testing scenarios, as each test-scenario can have
 
 Maybe consider using `Lazy<LoggerFactory>` for creating a singleton, and then use it as custom fallback value (instead of `NullLoggerFactory`).
 
-If just wanting NLog and optimal performance then instead of using `LoggerFactory.Create`, then use `new NLogLoggerFactory`.
+If just wanting NLog and optimal performance then instead of using `LoggerFactory.Create`, then use `new NLogLoggerFactory`. Notice the default `NLogLoggerFactory` will use the global `NLog.LogManager`-singleton. If wanting an isolated LoggerFactory with NLog:
+
+```c#
+var loggerFactory = new NLogLoggerFactory(new NLogProviderOptions(), new NLog.LogFactory());
+```
+
+Alternative:
+```c#
+var loggerFactory = LoggerFactory.Create(builder => builder.AddNLog(svc => new NLog.LogFactory()));
+```
 
 ### How to capture properties with ILogger ?
 Microsoft `ILogger` has support for [structured logging](https://github.com/NLog/NLog/wiki/How-to-use-structured-logging) with support of message-templates:
