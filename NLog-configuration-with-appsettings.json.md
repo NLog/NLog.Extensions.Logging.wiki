@@ -10,6 +10,7 @@ NLog.Extensions.Logging makes it possible to load NLog-configuration from `appse
 NLog.Extensions.Logging also includes [${configsetting}](https://github.com/NLog/NLog/wiki/ConfigSetting-Layout-Renderer), to lookup settings from `appsettings.json`. Also supported when loading NLog configuration from `NLog.config`-xml-file.
 
 ## Loading from appsettings.json
+NLog v5 (and newer) will automatically load NLog-configuration from appsettings.json when using `AddNLog()` / `UseNLog()`. It is no longer necessary to explicit load `appsettings.json` unless logging is needed before having created the HostBuilder.
 
 > Introduced with NLog.Extensions.Logging ver. 1.5.0
 
