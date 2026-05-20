@@ -20,7 +20,17 @@ _logger.LogDebug(stringBuilder.ToString(), properties.Values.ToArray());
 NLog.Extensions.Logging ver. 1.0 supports async properties captured from the BeginScope input parameter:
 
 ```c#
+//note: render userId via ${scopeproperty:userid}
 using (_logger.BeginScope(new[] { new KeyValuePair<string, object>("userid", request.UserId) }))
+{
+   _logger.LogDebug("Logon from {0}", request.UserId);
+}
+```
+
+NLog.Extensions.Logging v5.3.7 adds support for using ValueTuple for single scope-property (better performance):
+```c#
+//note: render userId via ${scopeproperty:userid}
+using (_logger.BeginScope(("userid", request.UserId)))
 {
    _logger.LogDebug("Logon from {0}", request.UserId);
 }
