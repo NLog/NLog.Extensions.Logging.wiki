@@ -17,12 +17,9 @@
 Note if just wanting to use NLog on .NET Core without Microsoft ILogger-abstraction, then just use the standard [NLog](https://www.nuget.org/packages/NLog)-nuget-package.
 
 ## Getting started
-- [Getting started with ASP.NET Core 6](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
-- [Getting started with ASP.NET Core 5](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-5)
-- [Getting started with ASP.NET Core 3](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-3)
-- [Getting started with .NET Core Console application](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application)
+- [Getting started with ASP.NET Core](https://github.com/NLog/NLog/wiki/Getting-started-with-ASP.NET-Core-6)
+- [Getting started with .NET Core Console application](https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-Console-application)
 - [Using NLog with appsettings.json](https://github.com/NLog/NLog.Extensions.Logging/wiki/NLog-configuration-with-appsettings.json)
-- [Multiple blogs to get started with ASP.NET Core and NLog](https://github.com/damienbod/AspNetCoreNlog)
 
 For configuration options: http://nlog-project.org/config/
 
