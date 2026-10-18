@@ -88,16 +88,14 @@ It is also possible to [Capture custom LogEvent Properties](NLog-properties-with
 
 ### Comparison
 
-#### NLog Pros
-Pros of using NLog directly
+#### Pros for NLog directly
 
 - Best performance by remove layer of indirection and allowing [deferred formatting](https://github.com/NLog/NLog/wiki/Performance).
 - More options with the logger API, e.g. `Logger.WithProperty(..)`
 - Works in all platforms
 - No Dependency Injection needed which saves complexity. 
 
-#### Pros Microsoft.Extensions.Logging
-Pros of using NLog via Microsoft.Extensions.Logging:
+#### Pros for NLog via Microsoft.Extensions.Logging 
 
 - Fully integrated with ASP.NET Core, e.g. Microsoft also writes to the logger API and that will be also captured (and possible filtered) by NLog
 - Writing to the logging abstraction will make your code log-library independent. 
