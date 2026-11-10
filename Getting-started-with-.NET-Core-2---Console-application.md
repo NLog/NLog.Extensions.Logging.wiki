@@ -1,1 +1,1 @@
-Moved here: https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-2---Console-application
+Moved here: https://github.com/NLog/NLog/wiki/Getting-started-with-.NET-Core-Console-application
